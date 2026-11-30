@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f3d2f">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="World Gym 課表">
+  <meta name="format-detection" content="telephone=no">
+  <title>World Gym 12 週課表</title>
+  <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACKElEQVR42u3dMU4CQRiGYZnsPbC3oLQgJJ4DOwsORUGn57Ch8AD2HMViDSFxAwtB55N5nooYEpmfdweEuDuZLmZ3MKQYAeJAHIgDcSAOxIE4EAfiQBwgDsSBOBAH4kAciANxIA7EAeJAHIgDcSAOxIE4EAfiQBwgDsSBOBAH4kAciANxIA7EgThAHIgDcSAOxIE4EAfiQByIA8SBOBAH4kAciANxIA7EQTu63/4Fr6uH43d4Xn96GjKnV+qubeR9lFFleqXu2vSRPL1SfW36iJ1eSVibPjKn568VxIE4uKKu+iOYLzf727vl9437p8fWnond+8fPH27fXhqN4zCLwUk1kshgFocjqpWIlxXy4jiybYw5pFrYNs6alZ0DcSAOxIE4EAfiAHEgDsTBNXXhj6+FT9DtHIgDcSAOxAHiQByIA3EgDsSBOLgB6V+83fw/vSV/s2jnQByIA3EgDsSBOBAH4kAciOPPjTkJWgsnjBuzRieMI07NL976A2LwbGhNnYe0X6zzkJ7YM1u+MM/+eMi5QICXFcSBOEiP47K3Dq4EmDa9ErJCZQROrySsUBmZ0ysJK3R1t4tn8o+vK4s3pIgDcUBvMl3MTAE7B+JAHIgDcSAOxIE4EAfiAHEgDsSBOBAH4kAciANxIA4QB+JAHIgDcSAOxIE4EAfiQBwgDsSBOBAH4kAciANxIA7EAeJAHIgDcSAOxIE4EAfiQBwgDsSBOBAH4iDAF5TbZ2qfvU/zAAAAAElFTkSuQmCC">
+  <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACKElEQVR42u3dMU4CQRiGYZnsPbC3oLQgJJ4DOwsORUGn57Ch8AD2HMViDSFxAwtB55N5nooYEpmfdweEuDuZLmZ3MKQYAeJAHIgDcSAOxIE4EAfiQBwgDsSBOBAH4kAciANxIA7EAeJAHIgDcSAOxIE4EAfiQBwgDsSBOBAH4kAciANxIA7EgThAHIgDcSAOxIE4EAfiQByIA8SBOBAH4kAciANxIA7EQTu63/4Fr6uH43d4Xn96GjKnV+qubeR9lFFleqXu2vSRPL1SfW36iJ1eSVibPjKn568VxIE4uKKu+iOYLzf727vl9437p8fWnond+8fPH27fXhqN4zCLwUk1kshgFocjqpWIlxXy4jiybYw5pFrYNs6alZ0DcSAOxIE4EAfiAHEgDsTBNXXhj6+FT9DtHIgDcSAOxAHiQByIA3EgDsSBOLgB6V+83fw/vSV/s2jnQByIA3EgDsSBOBAH4kAciOPPjTkJWgsnjBuzRieMI07NL976A2LwbGhNnYe0X6zzkJ7YM1u+MM/+eMi5QICXFcSBOEiP47K3Dq4EmDa9ErJCZQROrySsUBmZ0ysJK3R1t4tn8o+vK4s3pIgDcUBvMl3MTAE7B+JAHIgDcSAOxIE4EAfiAHEgDsSBOBAH4kAciANxIA4QB+JAHIgDcSAOxIE4EAfiQBwgDsSBOBAH4kAciANxIA7EAeJAHIgDcSAOxIE4EAfiQBwgDsSBOBAH4iDAF5TbZ2qfvU/zAAAAAElFTkSuQmCC">
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22World%20Gym%2012%20%E9%80%B1%E8%AA%B2%E8%A1%A8%22%2C%22short_name%22%3A%22World%20Gym%20%E8%AA%B2%E8%A1%A8%22%2C%22display%22%3A%22standalone%22%2C%22start_url%22%3A%22.%22%2C%22scope%22%3A%22.%22%2C%22background_color%22%3A%22%23f3f0ea%22%2C%22theme_color%22%3A%22%231f3d2f%22%2C%22lang%22%3A%22zh-Hant-TW%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fpng%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAACKElEQVR42u3dMU4CQRiGYZnsPbC3oLQgJJ4DOwsORUGn57Ch8AD2HMViDSFxAwtB55N5nooYEpmfdweEuDuZLmZ3MKQYAeJAHIgDcSAOxIE4EAfiQBwgDsSBOBAH4kAciANxIA7EAeJAHIgDcSAOxIE4EAfiQBwgDsSBOBAH4kAciANxIA7EgThAHIgDcSAOxIE4EAfiQByIA8SBOBAH4kAciANxIA7EQTu63%2F4Fr6uH43d4Xn96GjKnV%2BqubeR9lFFleqXu2vSRPL1SfW36iJ1eSVibPjKn568VxIE4uKKu%2BiOYLzf727vl9437p8fWnond%2B8fPH27fXhqN4zCLwUk1kshgFocjqpWIlxXy4jiybYw5pFrYNs6alZ0DcSAOxIE4EAfiAHEgDsTBNXXhj6%2BFT9DtHIgDcSAOxAHiQByIA3EgDsSBOLgB6V%2B83fw%2FvSV%2Fs2jnQByIA3EgDsSBOBAH4kAciOPPjTkJWgsnjBuzRieMI07NL976A2LwbGhNnYe0X6zzkJ7YM1u%2BMM%2F%2BeMi5QICXFcSBOEiP47K3Dq4EmDa9ErJCZQROrySsUBmZ0ysJK3R1t4tn8o%2BvK4s3pIgDcUBvMl3MTAE7B%2BJAHIgDcSAOxIE4EAfiAHEgDsSBOBAH4kAciANxIA4QB%2BJAHIgDcSAOxIE4EAfiQBwgDsSBOBAH4kAciANxIA7EAeJAHIgDcSAOxIE4EAfiQBwgDsSBOBAH4iDAF5TbZ2qfvU%2FzAAAAAElFTkSuQmCC%22%2C%22sizes%22%3A%22180x180%22%2C%22type%22%3A%22image%2Fpng%22%2C%22purpose%22%3A%22any%22%7D%5D%7D">
+  <style>
+    :root {
+      --bg: #f3f0ea;
+      --card: #fffcf7;
+      --ink: #1c1916;
+      --muted: #5c574f;
+      --faint: #8a8378;
+      --line: #e6e0d6;
+      --line-strong: #cfc6b8;
+      --accent: #1f3d2f;
+      --accent-soft: #e7efe9;
+      --gold: #c4a35a;
+      --warn-bg: #fff6dc;
+      --warn-border: #e4c36a;
+      --warn-ink: #5a4308;
+      --on-accent: #fffdf8;
+      --danger: #8a2f2f;
+      --shadow: 0 1px 2px rgba(28, 25, 22, 0.04), 0 8px 24px rgba(28, 25, 22, 0.05);
+      --radius: 16px;
+      --font: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", ui-sans-serif, system-ui, sans-serif;
+      --mono: "SFMono-Regular", ui-monospace, Menlo, Consolas, monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+      touch-action: manipulation;
+    }
+    button, a {
+      -webkit-tap-highlight-color: rgba(31, 61, 47, 0.16);
+    }
+    .page {
+      max-width: 40rem;
+      margin: 0 auto;
+      padding: 12px 16px calc(32px + env(safe-area-inset-bottom));
+      padding-left: max(16px, env(safe-area-inset-left));
+      padding-right: max(16px, env(safe-area-inset-right));
+    }
+    header.hero {
+      padding: 8px 0 16px;
+    }
+    .kicker {
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 0.02em;
+    }
+    h1 {
+      font-size: 1.75rem;
+      line-height: 1.25;
+      margin: 4px 0 8px;
+      letter-spacing: -0.02em;
+    }
+    .status-line {
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+      min-height: 24px;
+      line-height: 1.4;
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+      margin-top: 5px;
+    }
+    .status-line[data-state="ok"] .status-dot { background: #2f7d4a; }
+    .status-line[data-state="blocked"] .status-dot { background: #b07020; }
+    .status-line[data-state="blocked"] { color: var(--warn-ink); }
+    .install-hint {
+      margin: 8px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 8px 0 20px;
+    }
+    .metric {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 12px 8px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .metric b {
+      display: block;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .metric span {
+      display: block;
+      margin-top: 2px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px 16px 18px;
+      margin: 0 0 14px;
+      box-shadow: var(--shadow);
+    }
+    .card h2 {
+      font-size: 1.1rem;
+      margin: 0 0 2px;
+    }
+    .caption {
+      color: var(--faint);
+      font-size: 13px;
+      margin: 0 0 12px;
+    }
+    .props {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 16px;
+    }
+    .props div { min-width: 0; }
+    .props dt {
+      font-size: 12px;
+      color: var(--faint);
+      margin: 0;
+    }
+    .props dd {
+      margin: 0;
+      font-weight: 650;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 15px;
+    }
+    th, td {
+      text-align: left;
+      padding: 8px 4px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th {
+      font-size: 12px;
+      color: var(--faint);
+      font-weight: 600;
+    }
+    td:first-child, th:first-child { width: 2.2rem; color: var(--muted); }
+    .callout {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-ink);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin: 0 0 14px;
+    }
+    .callout strong { display: block; margin-bottom: 4px; }
+    .tips {
+      margin: 0;
+      padding-left: 1.15rem;
+    }
+    .tips li { margin: 0 0 8px; }
+    .tips li:last-child { margin-bottom: 0; }
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 4px;
+    }
+    .toolbar h2 { flex: 1; }
+    button {
+      font-family: inherit;
+      font-size: 15px;
+      border-radius: 12px;
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+      color: var(--ink);
+      min-height: 44px;
+      padding: 0 14px;
+      cursor: pointer;
+    }
+    button.primary {
+      background: var(--accent);
+      color: var(--on-accent);
+      border-color: var(--accent);
+      font-weight: 650;
+    }
+    button.ghost { background: transparent; }
+    button:disabled { opacity: 0.55; cursor: default; }
+    label.field {
+      display: block;
+      margin: 10px 0;
+    }
+    label.field span.label,
+    .field-label {
+      display: block;
+      font-size: 12px;
+      color: var(--faint);
+      margin-bottom: 6px;
+    }
+    select, textarea, input[type="text"] {
+      font-family: inherit;
+      font-size: 16px;
+      width: 100%;
+      min-height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--line-strong);
+      background: #fff;
+      color: var(--ink);
+      padding: 8px 12px;
+    }
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+      font-family: var(--mono);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+    .seg {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 8px 0 10px;
+      padding: 4px;
+      background: var(--accent-soft);
+      border-radius: 14px;
+    }
+    .seg button {
+      flex: 1 1 auto;
+      min-width: calc(33.33% - 6px);
+      border: 0;
+      background: transparent;
+      font-weight: 600;
+      min-height: 44px;
+      border-radius: 10px;
+    }
+    .seg button[aria-pressed="true"] {
+      background: var(--card);
+      box-shadow: 0 1px 2px rgba(28, 25, 22, 0.08);
+      color: var(--accent);
+    }
+    .help {
+      font-size: 14px;
+      color: var(--muted);
+      margin: 4px 0 8px;
+    }
+    .ex-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 0;
+      border-top: 1px solid var(--line);
+    }
+    .ex-list .ex-row:first-child { border-top: 0; }
+    .check-hit {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      flex-shrink: 0;
+      min-height: 44px;
+    }
+    .box {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1.5px solid var(--line-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: transparent;
+    }
+    .check-hit[aria-pressed="true"] .box {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .ex-info { flex: 1 1 160px; min-width: 0; }
+    .ex-info .name { font-weight: 650; }
+    .ex-info .lead { font-size: 14px; color: var(--muted); margin-top: 2px; }
+    .ex-info .detail { font-size: 12px; color: var(--faint); margin-top: 2px; }
+    .ex-fields {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      flex: 0 1 auto;
+    }
+    .ex-fields label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .ex-fields span {
+      font-size: 12px;
+      color: var(--faint);
+    }
+    .ex-fields input {
+      width: 72px;
+      min-height: 44px;
+    }
+    .ex-fields input.weight { width: 80px; }
+    .backup-code {
+      font-family: var(--mono);
+      font-size: 12px;
+      line-height: 1.45;
+      background: #f6f3ee;
+      border-radius: 12px;
+      padding: 10px 12px;
+      max-height: 160px;
+      overflow: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+      margin: 0 0 12px;
+    }
+    #copy-backup { margin: 0 0 12px; }
+    .msg { font-size: 14px; margin: 10px 0 0; color: var(--accent); }
+    .msg.error { color: var(--danger); }
+    footer.note {
+      color: var(--faint);
+      font-size: 12px;
+      text-align: center;
+      padding: 8px 8px 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="kicker">12 週 · World Gym · 固定式器材 · 先重訓後有氧</div>
+      <h1>World Gym 12 週課表</h1>
+      <div class="status-line" id="storage-status" data-state="ok" role="status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="storage-text">紀錄存在這支手機</span>
+      </div>
+      <p class="install-hint">用 Safari 打開後，點底部分享按鈕，再選「加入主畫面」，之後就可從桌面開啟。紀錄只存在這支手機的 Safari／主畫面，不會上傳。</p>
+    </header>
+
+    <div class="metrics" id="metrics"></div>
+
+    <section class="card">
+      <h2>InBody 數據</h2>
+      <p class="caption">2026年11月19日量測</p>
+      <dl class="props">
+        <div><dt>身高</dt><dd>174 cm</dd></div>
+        <div><dt>年齡</dt><dd>45 歲</dd></div>
+        <div><dt>體重</dt><dd>104.3 kg</dd></div>
+        <div><dt>體脂率</dt><dd>35.9%</dd></div>
+        <div><dt>骨骼肌</dt><dd>37.7 kg</dd></div>
+        <div><dt>內臟脂肪</dt><dd>15 級，偏高</dd></div>
+        <div><dt>基礎代謝</dt><dd>1814 大卡</dd></div>
+        <div><dt>目標體重</dt><dd>78.6 kg</dd></div>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>本週安排</h2>
+      <p class="caption" id="week-caption"></p>
+      <table>
+        <thead><tr><th>週</th><th>內容</th></tr></thead>
+        <tbody id="week-table"></tbody>
+      </table>
+    </section>
+
+    <aside class="callout">
+      <strong>出現不適立刻停止</strong>
+      今年 6 月做過腦血管支架，開始前先讓主治醫師同意，並問清楚血壓、心率上限，以及抗凝血藥會不會影響。頭暈、頭痛、胸悶或視線模糊，立刻停下來。
+    </aside>
+
+    <section class="card">
+      <h2>安全與進度</h2>
+      <ul class="tips">
+        <li>用力時吐氣、放下時吸氣，不要憋氣</li>
+        <li>有氧強度：能講話但不能唱歌；心率不要超過 130，除非醫師同意</li>
+        <li>避免大重量、測極限、倒立、頭低腳高和 HIIT</li>
+        <li>重量以「做完還能再做 3–4 下」調整；機器刻度各品牌不同，從最輕試起</li>
+        <li>每 4 週量一次 InBody；目標每週減 0.5–1 kg，骨骼肌維持 37 kg 以上</li>
+        <li>強化期每 2 週可加 2.5–5 kg，前提是最後一組動作乾淨、呼吸順</li>
+        <li>順序是先重訓、後有氧；開頭 10 分飛輪只是暖身</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <div class="toolbar">
+        <div>
+          <h2 id="day-title">重訓日</h2>
+          <p class="caption" id="day-caption"></p>
+        </div>
+        <button type="button" id="reset-day" class="ghost">重設本日</button>
+      </div>
+      <label class="field">
+        <span class="label">週次</span>
+        <select id="week-select" aria-label="週次"></select>
+      </label>
+      <div class="seg" id="phase-seg" role="tablist" aria-label="階段"></div>
+      <div class="seg" id="day-seg" role="tablist" aria-label="訓練日"></div>
+      <p class="help">點左邊方框就可打勾；打勾、組數與實際重量會依週次分開記在這支手機上，並記住你上次選的週次、階段和訓練日。重設本日會清掉打勾和組數，重量紀錄會保留。要換手機時，到頁面下方複製備份碼。</p>
+      <div class="ex-list" id="exercise-list"></div>
+    </section>
+
+    <section class="card">
+      <h2>換手機帶紀錄</h2>
+      <p class="help">這不是自動同步，也不會連到雲端。進度只存在你正在用的這支手機。換手機前，在舊手機複製下面的備份碼，用訊息或備忘錄傳到新手機，打開同一頁後貼上再按還原，就會接上原本的打勾、組數和重量。還原會取代這支手機上的課表紀錄。沒有組數的舊備份碼也能還原。在 Grok Bot App 課表頁產生的備份碼也可以在這裡還原。</p>
+      <pre class="backup-code" id="backup-code" hidden></pre>
+      <button type="button" class="ghost" id="copy-backup" hidden>複製備份碼</button>
+      <label class="field">
+        <span class="label">備份碼</span>
+        <textarea id="import-text" rows="4" placeholder="在新手機貼上備份碼" aria-label="備份碼"></textarea>
+      </label>
+      <button type="button" class="primary" id="restore-btn">還原紀錄</button>
+      <p class="msg" id="import-msg" hidden></p>
+    </section>
+
+    <footer class="note">Made by Grok Bot on Nov 26, 2026. A starting plan, not medical advice.</footer>
+  </div>
+
+  <script>
+  const STORAGE_KEY = "world-gym-12wk-v1";
+  const UI_KEY = "world-gym-12wk-ui-v1";
+
+  const WEEK_OPTIONS = [
+    { value: "1", label: "第1週" },
+    { value: "2", label: "第2週" },
+    { value: "3", label: "第3週" },
+    { value: "4", label: "第4週" },
+    { value: "5", label: "第5週" },
+    { value: "6", label: "第6週" },
+    { value: "7", label: "第7週" },
+    { value: "8", label: "第8週" },
+    { value: "9", label: "第9週" },
+    { value: "10", label: "第10週" },
+    { value: "11", label: "第11週" },
+    { value: "12", label: "第12週" },
+  ];
+
+  const PHASE_OPTIONS = [
+    { value: "adapt", label: "適應期" },
+    { value: "progress", label: "進步期" },
+    { value: "strengthen", label: "強化期" },
+  ];
+
+  const PHASE_RANGE = {
+    adapt: [1, 4],
+    progress: [5, 8],
+    strengthen: [9, 12],
+  };
+
+  const PHASE_NAME = {
+    adapt: "第1–4週 適應期",
+    progress: "第5–8週 進步期",
+    strengthen: "第9–12週 強化期",
+  };
+
+  const WARMUP = {
+    id: "warmup",
+    name: "暖身 飛輪",
+    lead: "10 分",
+    detail: "輕阻力，轉速 70–80 rpm",
+    hasWeight: false,
+  };
+
+  const DAYS = {
+    adapt: [
+      {
+        id: "train",
+        label: "重訓日 · 週一、三、五",
+        exercises: [
+          WARMUP,
+          { id: "leg-press", name: "腿推機", lead: "2 組 × 12–15 下", detail: "組間休息 90 秒", suggested: "40–60 kg", hasWeight: true },
+          { id: "chest-press", name: "坐姿胸推機", lead: "2 組 × 12–15 下", detail: "組間休息 90 秒", suggested: "20–25 kg", hasWeight: true },
+          { id: "lat-pulldown", name: "滑輪下拉", lead: "2 組 × 12–15 下", detail: "組間休息 90 秒", suggested: "30–35 kg", hasWeight: true },
+          { id: "seated-row", name: "坐姿划船機", lead: "2 組 × 12–15 下", detail: "組間休息 90 秒", suggested: "30 kg", hasWeight: true },
+          { id: "leg-extension", name: "腿伸展機", lead: "2 組 × 12–15 下", detail: "組間休息 90 秒", suggested: "20–25 kg", hasWeight: true },
+          { id: "leg-curl", name: "坐姿腿彎舉", lead: "2 組 × 12–15 下", detail: "組間休息 90 秒", suggested: "20–25 kg", hasWeight: true },
+          { id: "cardio", name: "有氧 跑步機爬坡快走", lead: "25 分", detail: "坡度 6–8%，時速 4.5–5 km，心率 105–125", hasWeight: false },
+          { id: "stretch", name: "收操伸展", lead: "5 分", hasWeight: false },
+        ],
+      },
+      {
+        id: "weekend",
+        label: "週末可選有氧",
+        exercises: [
+          { id: "easy-cardio", name: "滑步機或飛輪", lead: "30 分", detail: "輕鬆有氧，可選做", hasWeight: false },
+        ],
+      },
+    ],
+    progress: [
+      {
+        id: "upper",
+        label: "上半身日 · 週一、四",
+        exercises: [
+          WARMUP,
+          { id: "chest-press", name: "坐姿胸推機", lead: "3 組 × 10–12 下", suggested: "第一階段 +5–10%", hasWeight: true },
+          { id: "lat-pulldown", name: "滑輪下拉", lead: "3 組 × 10–12 下", suggested: "第一階段 +5–10%", hasWeight: true },
+          { id: "seated-row", name: "坐姿划船機", lead: "3 組 × 10–12 下", suggested: "第一階段 +5–10%", hasWeight: true },
+          { id: "shoulder-press", name: "肩推機", lead: "3 組 × 10–12 下", suggested: "起始 15–20 kg", hasWeight: true },
+          { id: "biceps", name: "二頭彎舉機", lead: "3 組 × 12 下", suggested: "15–20 kg", hasWeight: true },
+          { id: "triceps", name: "三頭伸展機", lead: "3 組 × 12 下", suggested: "15–20 kg", hasWeight: true },
+          { id: "cardio", name: "有氧 跑步機爬坡快走", lead: "30 分", detail: "坡度 6–8%，時速 4.5–5 km，心率 105–125", hasWeight: false },
+        ],
+      },
+      {
+        id: "lower",
+        label: "下半身日 · 週二、五",
+        exercises: [
+          WARMUP,
+          { id: "leg-press", name: "腿推機", lead: "3 組 × 10–12 下", suggested: "第一階段 +5–10%", hasWeight: true },
+          { id: "leg-extension", name: "腿伸展機", lead: "3 組 × 12 下", suggested: "第一階段 +5–10%", hasWeight: true },
+          { id: "leg-curl", name: "坐姿腿彎舉", lead: "3 組 × 12 下", suggested: "第一階段 +5–10%", hasWeight: true },
+          { id: "smith-squat", name: "史密斯機深蹲", lead: "3 組 × 10 下", suggested: "先放空槓", hasWeight: true },
+          { id: "hip-abduction", name: "髖外展機", lead: "3 組 × 15 下", suggested: "30 kg", hasWeight: true },
+          { id: "ab-crunch", name: "腹部捲腹機", lead: "3 組 × 12–15 下", suggested: "15–20 kg", hasWeight: true },
+          { id: "cardio", name: "有氧 飛輪或划船機", lead: "25 分", hasWeight: false },
+        ],
+      },
+      {
+        id: "sat",
+        label: "週六輕鬆有氧",
+        exercises: [
+          { id: "easy-cardio", name: "跑步機、滑步機或飛輪，擇一", lead: "40 分", detail: "輕鬆有氧", hasWeight: false },
+        ],
+      },
+    ],
+    strengthen: [
+      {
+        id: "upper",
+        label: "上半身日 · 週一、四",
+        exercises: [
+          WARMUP,
+          { id: "chest-press", name: "坐姿胸推機", lead: "4 組 × 8–10 下", detail: "組間休息 2 分", suggested: "每 2 週加 2.5–5 kg，前提是最後一組動作乾淨、呼吸順", hasWeight: true },
+          { id: "lat-pulldown", name: "滑輪下拉", lead: "4 組 × 8–10 下", detail: "組間休息 2 分", suggested: "每 2 週加 2.5–5 kg，前提是最後一組動作乾淨、呼吸順", hasWeight: true },
+          { id: "seated-row", name: "坐姿划船機", lead: "4 組 × 8–10 下", detail: "組間休息 2 分", suggested: "每 2 週加 2.5–5 kg，前提是最後一組動作乾淨、呼吸順", hasWeight: true },
+          { id: "shoulder-press", name: "肩推機", lead: "3 組 × 12 下", hasWeight: true },
+          { id: "biceps", name: "二頭彎舉機", lead: "3 組 × 12 下", hasWeight: true },
+          { id: "triceps", name: "三頭伸展機", lead: "3 組 × 12 下", hasWeight: true },
+          { id: "cardio", name: "重訓後有氧", lead: "30 分", detail: "心率 110–130", hasWeight: false },
+        ],
+      },
+      {
+        id: "lower",
+        label: "下半身日 · 週二、五",
+        exercises: [
+          WARMUP,
+          { id: "leg-press", name: "腿推機", lead: "4 組 × 8–10 下", detail: "組間休息 2 分", suggested: "每 2 週加 2.5–5 kg，前提是最後一組動作乾淨、呼吸順", hasWeight: true },
+          { id: "leg-extension", name: "腿伸展機", lead: "3 組 × 12 下", hasWeight: true },
+          { id: "leg-curl", name: "坐姿腿彎舉", lead: "3 組 × 12 下", hasWeight: true },
+          { id: "smith-squat", name: "史密斯機深蹲", lead: "3 組 × 12 下", hasWeight: true },
+          { id: "hip-abduction", name: "髖外展機", lead: "3 組 × 12 下", hasWeight: true },
+          { id: "ab-crunch", name: "腹部捲腹機", lead: "3 組 × 12 下", hasWeight: true },
+          { id: "cardio", name: "重訓後有氧", lead: "30 分", detail: "心率 110–130", hasWeight: false },
+        ],
+      },
+      {
+        id: "cardio",
+        label: "有氧日 · 1–2 天",
+        exercises: [
+          { id: "cardio-only", name: "輕鬆有氧", lead: "45 分", detail: "心率 110–130，跑步機、滑步機、飛輪或划船機皆可", hasWeight: false },
+        ],
+      },
+    ],
+  };
+
+  const WEEK_TABLE = {
+    adapt: [
+      ["一", "重訓 + 有氧，約 70 分"],
+      ["二", "休息"],
+      ["三", "重訓 + 有氧，約 70 分"],
+      ["四", "休息"],
+      ["五", "重訓 + 有氧，約 70 分"],
+      ["六", "可選有氧 30 分"],
+      ["日", "休息"],
+    ],
+    progress: [
+      ["一", "上半身 + 有氧 30 分"],
+      ["二", "下半身 + 有氧 25 分"],
+      ["三", "休息"],
+      ["四", "上半身 + 有氧 30 分"],
+      ["五", "下半身 + 有氧 25 分"],
+      ["六", "輕鬆有氧 40 分"],
+      ["日", "休息"],
+    ],
+    strengthen: [
+      ["一", "上半身 + 有氧 30 分"],
+      ["二", "下半身 + 有氧 30 分"],
+      ["三", "休息，或有氧 45 分"],
+      ["四", "上半身 + 有氧 30 分"],
+      ["五", "下半身 + 有氧 30 分"],
+      ["六", "有氧 45 分"],
+      ["日", "休息"],
+    ],
+  };
+
+  const METRICS = {
+    adapt: [
+      { value: "3", label: "每週重訓" },
+      { value: "70 分", label: "每次約" },
+      { value: "30 分", label: "週末可選有氧" },
+    ],
+    progress: [
+      { value: "4", label: "每週重訓" },
+      { value: "4 日", label: "上下分離" },
+      { value: "40 分", label: "週六輕鬆有氧" },
+    ],
+    strengthen: [
+      { value: "4", label: "每週重訓" },
+      { value: "30 分", label: "重訓後有氧" },
+      { value: "45 分", label: "有氧日 1–2 天" },
+    ],
+  };
+
+  function phaseForWeek(week) {
+    const n = Number(week);
+    if (n <= 4) return "adapt";
+    if (n <= 8) return "progress";
+    return "strengthen";
+  }
+
+  function itemKey(week, phase, day, id) {
+    return week + ":" + phase + ":" + day + ":" + id;
+  }
+
+  function emptySaved() {
+    return { checks: {}, weights: {}, sets: {} };
+  }
+
+  function isRecord(value) {
+    return !!value && typeof value === "object" && !Array.isArray(value);
+  }
+
+  function boolMap(value) {
+    const out = {};
+    if (!isRecord(value)) return out;
+    for (const key of Object.keys(value)) {
+      if (value[key]) out[key] = true;
+    }
+    return out;
+  }
+
+  function stringMap(value) {
+    const out = {};
+    if (!isRecord(value)) return out;
+    for (const key of Object.keys(value)) {
+      if (typeof value[key] === "string") out[key] = value[key];
+    }
+    return out;
+  }
+
+  function parseSaved(value) {
+    if (!isRecord(value)) return null;
+    if (value.v === 1 && (isRecord(value.c) || isRecord(value.w) || isRecord(value.s))) {
+      return { checks: boolMap(value.c), weights: stringMap(value.w), sets: stringMap(value.s) };
+    }
+    if (isRecord(value.checks) || isRecord(value.weights) || isRecord(value.sets)) {
+      return { checks: boolMap(value.checks), weights: stringMap(value.weights), sets: stringMap(value.sets) };
+    }
+    return null;
+  }
+
+  function loadSaved() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return emptySaved();
+      return parseSaved(JSON.parse(raw)) || emptySaved();
+    } catch (e) {
+      return emptySaved();
+    }
+  }
+
+  function persistSaved(saved) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+      return true;
+    } catch (e) {
+      setStorageStatus(false);
+      return false;
+    }
+  }
+
+  function loadUi() {
+    try {
+      const raw = localStorage.getItem(UI_KEY);
+      if (!raw) return null;
+      const data = JSON.parse(raw);
+      const week = String(data.week || "");
+      const phase = data.phase;
+      const day = data.day;
+      if (!WEEK_OPTIONS.some(function (o) { return o.value === week; })) return null;
+      if (!DAYS[phase]) return null;
+      return { week: week, phase: phase, day: day };
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function persistUi() {
+    try {
+      localStorage.setItem(UI_KEY, JSON.stringify({
+        week: state.week,
+        phase: state.phase,
+        day: state.day,
+      }));
+      return true;
+    } catch (e) {
+      setStorageStatus(false);
+      return false;
+    }
+  }
+
+  function hasBackupData(saved) {
+    return (
+      Object.keys(saved.checks).some(function (key) { return saved.checks[key]; }) ||
+      Object.keys(saved.weights).some(function (key) { return saved.weights[key].trim() !== ""; }) ||
+      Object.keys(saved.sets).some(function (key) { return saved.sets[key].trim() !== ""; })
+    );
+  }
+
+  function toBase64Url(text) {
+    const bytes = new TextEncoder().encode(text);
+    let binary = "";
+    for (let i = 0; i < bytes.length; i++) binary += String.fromCharCode(bytes[i]);
+    return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+  }
+
+  function fromBase64Url(text) {
+    const padded = text.replace(/-/g, "+").replace(/_/g, "/");
+    const pad = padded.length % 4 === 0 ? "" : "=".repeat(4 - (padded.length % 4));
+    const binary = atob(padded + pad);
+    const bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+
+  function encodeBackup(saved) {
+    const checks = {};
+    const weights = {};
+    const sets = {};
+    for (const key of Object.keys(saved.checks)) {
+      if (saved.checks[key]) checks[key] = true;
+    }
+    for (const key of Object.keys(saved.weights)) {
+      if (saved.weights[key].trim() !== "") weights[key] = saved.weights[key];
+    }
+    for (const key of Object.keys(saved.sets)) {
+      if (saved.sets[key].trim() !== "") sets[key] = saved.sets[key];
+    }
+    return "WG1." + toBase64Url(JSON.stringify({ v: 1, c: checks, w: weights, s: sets }));
+  }
+
+  function decodeBackup(code) {
+    const trimmed = code.trim();
+    if (!trimmed) return null;
+    try {
+      if (trimmed.startsWith("{")) return parseSaved(JSON.parse(trimmed));
+      const body = trimmed.replace(/^WG1\./i, "");
+      return parseSaved(JSON.parse(fromBase64Url(body)));
+    } catch (e) {
+      return null;
+    }
+  }
+
+  const state = {
+    week: "1",
+    phase: "adapt",
+    day: "train",
+    saved: emptySaved(),
+    importMessage: "",
+    importError: false,
+    storageOk: true,
+  };
+
+  function currentDayPlan() {
+    const days = DAYS[state.phase];
+    return days.find(function (item) { return item.id === state.day; }) || days[0];
+  }
+
+  function setStorageStatus(ok) {
+    state.storageOk = !!ok;
+    const el = document.getElementById("storage-status");
+    const text = document.getElementById("storage-text");
+    if (!el || !text) return;
+    if (ok) {
+      el.dataset.state = "ok";
+      text.textContent = "紀錄存在這支手機";
+    } else {
+      el.dataset.state = "blocked";
+      text.textContent = "這個瀏覽器無法保存紀錄，打勾重開後會消失。請改用 Safari 打開這一頁。";
+    }
+  }
+
+  function probeStorage() {
+    const probe = "world-gym-12wk-probe";
+    try {
+      localStorage.setItem(probe, "1");
+      const ok = localStorage.getItem(probe) === "1";
+      localStorage.removeItem(probe);
+      return ok;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function applyWeek(next) {
+    const nextPhase = phaseForWeek(Number(next));
+    state.week = next;
+    state.phase = nextPhase;
+    const nextDays = DAYS[nextPhase];
+    if (!nextDays.some(function (item) { return item.id === state.day; })) {
+      state.day = nextDays[0].id;
+    }
+    persistUi();
+  }
+
+  function applyPhase(next) {
+    state.phase = next;
+    const n = Number(state.week);
+    const range = PHASE_RANGE[next];
+    if (n < range[0] || n > range[1]) state.week = String(range[0]);
+    const nextDays = DAYS[next];
+    if (!nextDays.some(function (item) { return item.id === state.day; })) {
+      state.day = nextDays[0].id;
+    }
+    persistUi();
+  }
+
+  function render() {
+    const phase = state.phase;
+    const dayPlan = currentDayPlan();
+    state.day = dayPlan.id;
+    const exercises = dayPlan.exercises;
+    const done = exercises.filter(function (item) {
+      return state.saved.checks[itemKey(state.week, state.phase, dayPlan.id, item.id)];
+    }).length;
+
+    const metrics = METRICS[phase];
+    document.getElementById("metrics").innerHTML = metrics.map(function (m) {
+      return '<div class="metric"><b>' + escapeHtml(m.value) + "</b><span>" + escapeHtml(m.label) + "</span></div>";
+    }).join("");
+
+    document.getElementById("week-caption").textContent = PHASE_NAME[phase];
+    document.getElementById("week-table").innerHTML = WEEK_TABLE[phase].map(function (row) {
+      return "<tr><td>" + escapeHtml(row[0]) + "</td><td>" + escapeHtml(row[1]) + "</td></tr>";
+    }).join("");
+
+    document.getElementById("day-title").textContent = dayPlan.label;
+    document.getElementById("day-caption").textContent =
+      done + "/" + exercises.length + " 完成 · 第" + state.week + "週 · " + PHASE_NAME[phase];
+
+    const weekSelect = document.getElementById("week-select");
+    if (weekSelect.options.length === 0) {
+      weekSelect.innerHTML = WEEK_OPTIONS.map(function (o) {
+        return '<option value="' + o.value + '">' + o.label + "</option>";
+      }).join("");
+    }
+    weekSelect.value = state.week;
+
+    renderSeg("phase-seg", PHASE_OPTIONS, state.phase);
+    renderSeg(
+      "day-seg",
+      DAYS[phase].map(function (item) {
+        return { value: item.id, label: item.label.split(" · ")[0] };
+      }),
+      dayPlan.id
+    );
+
+    document.getElementById("exercise-list").innerHTML = exercises.map(function (item) {
+      const key = itemKey(state.week, state.phase, dayPlan.id, item.id);
+      const checked = !!state.saved.checks[key];
+      const sets = state.saved.sets[key] || "";
+      const weight = state.saved.weights[key] || "";
+      const lead = item.lead + (item.suggested ? " · " + item.suggested : "");
+      return (
+        '<div class="ex-row" data-id="' + escapeAttr(item.id) + '">' +
+          '<button type="button" class="check-hit" data-action="toggle" data-id="' + escapeAttr(item.id) + '"' +
+            ' aria-pressed="' + (checked ? "true" : "false") + '"' +
+            ' aria-label="' + (checked ? "取消打勾 " : "打勾 ") + escapeAttr(item.name) + '">' +
+            '<span class="box">' +
+              (checked
+                ? '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.2 5.6 10.2 11.5 3.8" fill="none" stroke="#fffdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+                : "") +
+            "</span>" +
+          "</button>" +
+          '<div class="ex-info">' +
+            '<div class="name">' + escapeHtml(item.name) + "</div>" +
+            '<div class="lead">' + escapeHtml(lead) + "</div>" +
+            (item.detail ? '<div class="detail">' + escapeHtml(item.detail) + "</div>" : "") +
+          "</div>" +
+          '<div class="ex-fields">' +
+            '<label><span>組數</span><input type="text" inputmode="numeric" data-field="sets" data-id="' +
+              escapeAttr(item.id) + '" value="' + escapeAttr(sets) + '" placeholder="組" aria-label="' +
+              escapeAttr(item.name) + ' 組數"></label>' +
+            (item.hasWeight
+              ? '<label><span>實際重量</span><input class="weight" type="text" inputmode="decimal" data-field="weights" data-id="' +
+                escapeAttr(item.id) + '" value="' + escapeAttr(weight) + '" placeholder="kg" aria-label="' +
+                escapeAttr(item.name) + ' 實際重量"></label>'
+              : "") +
+          "</div>" +
+        "</div>"
+      );
+    }).join("");
+
+    refreshBackupCode();
+
+    const msg = document.getElementById("import-msg");
+    if (state.importMessage) {
+      msg.hidden = false;
+      msg.textContent = state.importMessage;
+      msg.className = "msg" + (state.importError ? " error" : "");
+    } else {
+      msg.hidden = true;
+      msg.textContent = "";
+      msg.className = "msg";
+    }
+  }
+
+  function renderSeg(id, options, value) {
+    const el = document.getElementById(id);
+    el.innerHTML = options.map(function (o) {
+      const pressed = o.value === value ? "true" : "false";
+      return '<button type="button" data-value="' + escapeAttr(o.value) + '" aria-pressed="' + pressed + '">' +
+        escapeHtml(o.label) + "</button>";
+    }).join("");
+  }
+
+  function escapeHtml(value) {
+    return String(value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function escapeAttr(value) {
+    return escapeHtml(value).replace(/'/g, "&#39;");
+  }
+
+  function mutateSaved(fn) {
+    fn(state.saved);
+    persistSaved(state.saved);
+    render();
+  }
+
+  function toggle(id) {
+    const key = itemKey(state.week, state.phase, currentDayPlan().id, id);
+    mutateSaved(function (saved) {
+      saved.checks = Object.assign({}, saved.checks);
+      if (saved.checks[key]) delete saved.checks[key];
+      else saved.checks[key] = true;
+    });
+  }
+
+  function setField(field, id, value) {
+    const key = itemKey(state.week, state.phase, currentDayPlan().id, id);
+    state.saved[field] = Object.assign({}, state.saved[field]);
+    state.saved[field][key] = value;
+    persistSaved(state.saved);
+    refreshBackupCode();
+  }
+
+  function refreshBackupCode() {
+    const codeEl = document.getElementById("backup-code");
+    const copyBtn = document.getElementById("copy-backup");
+    if (!codeEl) return;
+    if (hasBackupData(state.saved)) {
+      codeEl.hidden = false;
+      codeEl.textContent = encodeBackup(state.saved);
+      if (copyBtn) copyBtn.hidden = false;
+    } else {
+      codeEl.hidden = true;
+      codeEl.textContent = "";
+      if (copyBtn) copyBtn.hidden = true;
+    }
+  }
+
+  function resetDay() {
+    const exercises = currentDayPlan().exercises;
+    mutateSaved(function (saved) {
+      const checks = Object.assign({}, saved.checks);
+      const sets = Object.assign({}, saved.sets);
+      exercises.forEach(function (item) {
+        const key = itemKey(state.week, state.phase, currentDayPlan().id, item.id);
+        delete checks[key];
+        delete sets[key];
+      });
+      saved.checks = checks;
+      saved.sets = sets;
+    });
+  }
+
+  function restoreBackup() {
+    const next = decodeBackup(document.getElementById("import-text").value);
+    if (!next) {
+      state.importMessage = "備份碼無效，請再貼一次。";
+      state.importError = true;
+      render();
+      return;
+    }
+    state.saved = next;
+    persistSaved(state.saved);
+    document.getElementById("import-text").value = "";
+    state.importMessage = "已還原，打勾、組數和重量已寫入這支手機。";
+    state.importError = false;
+    render();
+  }
+
+  function showImportMessage(text, isError) {
+    state.importMessage = text;
+    state.importError = !!isError;
+    const msg = document.getElementById("import-msg");
+    if (!msg) return;
+    msg.hidden = false;
+    msg.textContent = text;
+    msg.className = "msg" + (isError ? " error" : "");
+  }
+
+  function copyBackup() {
+    if (!hasBackupData(state.saved)) return;
+    const code = encodeBackup(state.saved);
+    function ok() {
+      showImportMessage("已複製備份碼。", false);
+    }
+    function fail() {
+      showImportMessage("複製失敗，請長按上方備份碼來選取。", true);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(ok).catch(fail);
+    } else {
+      fail();
+    }
+  }
+
+  function onFieldChange(e) {
+    const input = e.target.closest("input[data-field]");
+    if (!input) return;
+    const field = input.getAttribute("data-field");
+    const id = input.getAttribute("data-id");
+    setField(field, id, input.value);
+  }
+
+  function bindEvents() {
+    document.getElementById("week-select").addEventListener("change", function (e) {
+      applyWeek(e.target.value);
+      render();
+    });
+    document.getElementById("phase-seg").addEventListener("click", function (e) {
+      const btn = e.target.closest("button[data-value]");
+      if (!btn) return;
+      applyPhase(btn.getAttribute("data-value"));
+      render();
+    });
+    document.getElementById("day-seg").addEventListener("click", function (e) {
+      const btn = e.target.closest("button[data-value]");
+      if (!btn) return;
+      state.day = btn.getAttribute("data-value");
+      persistUi();
+      render();
+    });
+    document.getElementById("reset-day").addEventListener("click", resetDay);
+    document.getElementById("exercise-list").addEventListener("click", function (e) {
+      const btn = e.target.closest("button[data-action='toggle']");
+      if (!btn) return;
+      toggle(btn.getAttribute("data-id"));
+    });
+    document.getElementById("exercise-list").addEventListener("change", onFieldChange);
+    document.getElementById("exercise-list").addEventListener("input", onFieldChange);
+    document.getElementById("restore-btn").addEventListener("click", restoreBackup);
+    document.getElementById("copy-backup").addEventListener("click", copyBackup);
+  }
+
+  function boot() {
+    setStorageStatus(probeStorage());
+    const ui = loadUi();
+    if (ui) {
+      state.week = ui.week;
+      state.phase = DAYS[ui.phase] ? ui.phase : phaseForWeek(Number(ui.week));
+      const days = DAYS[state.phase];
+      state.day = days.some(function (d) { return d.id === ui.day; }) ? ui.day : days[0].id;
+    }
+    state.saved = loadSaved();
+    bindEvents();
+    render();
+  }
+
+  boot();
+  </script>
+</body>
+</html>
