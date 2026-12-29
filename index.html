@@ -448,6 +448,78 @@
       min-height: 32px;
     }
     details.legacy .caption { margin-top: 6px; }
+
+    #day-seg { background: transparent; padding: 0; margin-top: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+    #day-seg button, #custom-type button {
+      min-width: 0;
+      padding: 8px 4px;
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+      color: var(--ink);
+      line-height: 1.25;
+    }
+    #day-seg button[aria-pressed="true"], #custom-type button[aria-pressed="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--on-accent);
+      box-shadow: none;
+    }
+    #custom-type { background: transparent; padding: 0; }
+    #custom-type button { flex: 1 1 0; }
+    .day-choice-label { display: block; margin-top: 12px; font-size: 14px; font-weight: 650; color: var(--ink); }
+    .day-choice-help { margin: 5px 0 0; font-size: 13px; }
+    #add-custom-top { width: 100%; margin: 10px 0 8px; color: var(--accent); border: 1px dashed var(--accent); font-weight: 650; }
+
+    .custom-section, .daily-note {
+      margin-top: 12px;
+      padding-top: 16px;
+      border-top: 1px solid var(--line);
+    }
+    .custom-section h3 { margin: 0 0 8px; font-size: 17px; }
+    .custom-row {
+      padding: 12px;
+      margin-bottom: 10px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+    .custom-main { display: flex; align-items: flex-start; gap: 6px; }
+    .custom-main .ex-info { padding-top: 2px; overflow-wrap: anywhere; }
+    .custom-main .detail, .custom-main .lead { white-space: pre-wrap; }
+    .custom-last { color: var(--accent); font-size: 13px; margin-top: 5px; }
+    .custom-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
+    .custom-actions button { min-height: 40px; font-size: 14px; }
+    .custom-actions .delete { color: var(--danger); }
+    #custom-form {
+      margin-top: 12px;
+      padding: 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 12px;
+      background: #fff8ed;
+    }
+    #custom-form h4 { margin: 0 0 10px; font-size: 16px; }
+    .custom-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .custom-grid input { padding: 8px 6px; text-align: center; min-width: 0; }
+    #custom-add { width: 100%; color: var(--accent); border: 1px dashed var(--accent); font-weight: 650; }
+    .recent-custom { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 8px; }
+    .recent-custom button {
+      max-width: 100%;
+      overflow-wrap: anywhere;
+      min-height: 40px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent);
+      font-size: 14px;
+    }
+    #day-note { font-family: var(--font); font-size: 16px; min-height: 72px; }
+    #custom-section [hidden], #custom-form[hidden], #custom-form [hidden] { display: none !important; }
+    .history-list button { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 10px; }
+    .history-list .h-date { white-space: nowrap; }
+    .history-extras { grid-column: 1 / -1; min-width: 0; }
+    .history-extra { display: block; margin-top: 5px; font-size: 13px; color: var(--muted); overflow-wrap: anywhere; white-space: pre-wrap; text-align: left; }
+    .history-list .h-info { min-width: 0; overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
@@ -527,9 +599,58 @@
         <select id="week-select" aria-label="週次"></select>
       </label>
       <div class="seg" id="phase-seg" role="tablist" aria-label="階段"></div>
-      <div class="seg" id="day-seg" role="tablist" aria-label="訓練日"></div>
-      <p class="help">點左邊方框就可打勾；打勾、組數與實際重量會依日期分開記在這支手機上。每次打開都是今天的紀錄，新的一天自動是空白的，不用重設。會記住你上次選的週次、階段和訓練日。每個重量欄位旁會顯示上一次這個動作的重量。要看或修改以前的紀錄，用上面的前一天、後一天或日期選日期。要換手機時，到頁面下方複製備份碼。</p>
+      <div class="day-choice-label">這一天要練什麼（每天都可以任選）</div>
+      <div class="seg" id="day-seg" role="group" aria-label="訓練日"></div>
+      <p class="help day-choice-help">選擇只會記在這一天，明天仍依星期帶入預設課表。有做課表以外的動作，可以自己新增。</p>
+      <button type="button" id="add-custom-top">＋ 新增項目</button>
+      <p class="help">點左邊方框就可打勾；打勾、組數與實際重量會依日期分開記在這支手機上。每次打開都是今天的紀錄，新的一天自動是空白的，不用重設。會記住你上次選的週次和階段。每個重量欄位旁會顯示上一次這個動作的重量。要看或修改以前的紀錄，用上面的前一天、後一天或日期選日期。要換手機時，到頁面下方複製備份碼。</p>
       <div class="ex-list" id="exercise-list"></div>
+
+      <div class="custom-section" id="custom-section">
+        <h3>自訂項目</h3>
+        <div id="custom-list"></div>
+        <form id="custom-form" hidden novalidate>
+          <h4 id="custom-form-title">新增項目</h4>
+          <div id="custom-recent-wrap" hidden>
+            <div class="help">以前新增過的項目（點一下直接加入這一天）</div>
+            <div class="recent-custom" id="custom-recent"></div>
+          </div>
+          <div class="seg" id="custom-type" role="group" aria-label="自訂項目類型">
+            <button type="button" data-custom-type="strength" aria-pressed="true">重訓</button>
+            <button type="button" data-custom-type="cardio" aria-pressed="false">有氧</button>
+          </div>
+          <label class="field">
+            <span class="label">項目名稱</span>
+            <input type="text" id="custom-name" data-custom="name" list="custom-names" maxlength="100" autocomplete="off" placeholder="例如：腹部捲腹機">
+            <datalist id="custom-names"></datalist>
+          </label>
+          <div class="custom-last" id="custom-form-last" hidden></div>
+          <div class="custom-grid" id="custom-strength-fields">
+            <label class="field"><span class="label">組數</span><input type="text" inputmode="numeric" data-custom="sets" maxlength="20" placeholder="例如 2"></label>
+            <label class="field"><span class="label">次數（選填）</span><input type="text" inputmode="numeric" data-custom="reps" maxlength="20" placeholder="例如 12"></label>
+            <label class="field"><span class="label">重量 kg</span><input type="text" inputmode="decimal" data-custom="weight" maxlength="30" placeholder="kg"></label>
+          </div>
+          <label class="field" id="custom-cardio-fields" hidden>
+            <span class="label">時間（分鐘）</span>
+            <input type="text" inputmode="numeric" data-custom="minutes" maxlength="20" placeholder="例如 60">
+          </label>
+          <label class="field">
+            <span class="label">這個項目的備註（選填）</span>
+            <input type="text" data-custom="note" maxlength="500" placeholder="例如：換了另一台機器">
+          </label>
+          <p class="msg error" id="custom-error" role="alert" hidden></p>
+          <div class="custom-actions">
+            <button type="button" class="ghost" id="custom-cancel">取消</button>
+            <button type="submit" class="primary" id="custom-save">加入</button>
+          </div>
+        </form>
+        <button type="button" id="custom-add">＋ 新增項目</button>
+      </div>
+
+      <label class="field daily-note">
+        <span class="label">這一天的備註（選填）</span>
+        <textarea id="day-note" rows="2" placeholder="記下今天的身體狀況或其他事項"></textarea>
+      </label>
     </section>
 
     <section class="card" id="history-card">
@@ -915,7 +1036,46 @@
     if (raw.week !== undefined && WEEK_OPTIONS.some(function (o) { return o.value === String(raw.week); })) e.week = String(raw.week);
     if (typeof raw.day === "string") e.day = raw.day;
     if (typeof raw.note === "string" && raw.note !== "") e.note = raw.note;
+    if (Array.isArray(raw.custom)) {
+      const custom = [];
+      const ids = {};
+      raw.custom.forEach(function (item) {
+        if (!isRecord(item)) return;
+        const name = customString(item.name).trim();
+        if (!name) return;
+        let id = customString(item.id);
+        if (!id || ids[id]) {
+          let i = 1;
+          while (ids["c" + i]) i++;
+          id = "c" + i;
+          // avoid colliding with later original ids
+          while (ids[id] || raw.custom.some(function (x) { return isRecord(x) && customString(x.id) === id; })) {
+            i++;
+            id = "c" + i;
+          }
+        }
+        ids[id] = true;
+        const c = {
+          id: id,
+          type: item.type === "cardio" ? "cardio" : "strength",
+          name: name,
+          done: !!item.done,
+        };
+        ["sets", "reps", "weight", "minutes", "note"].forEach(function (k) {
+          if (item[k] !== undefined && item[k] !== null) c[k] = customString(item[k]);
+        });
+        custom.push(c);
+      });
+      if (custom.length) e.custom = custom;
+    }
+    if (raw.dayChosen === true) e.dayChosen = true;
     return e;
+  }
+
+  function customString(value) {
+    if (typeof value === "string") return value;
+    if (typeof value === "number" && isFinite(value)) return String(value);
+    return "";
   }
 
   function entryHasData(e) {
@@ -924,7 +1084,8 @@
       Object.keys(e.checks).some(function (k) { return e.checks[k]; }) ||
       Object.keys(e.sets).some(function (k) { return nonEmpty(e.sets[k]); }) ||
       Object.keys(e.weights).some(function (k) { return nonEmpty(e.weights[k]); }) ||
-      nonEmpty(e.note)
+      nonEmpty(e.note) ||
+      (Array.isArray(e.custom) && e.custom.length > 0)
     );
   }
 
@@ -1020,7 +1181,7 @@
 
   function dbHasData(db) {
     if (db.legacy && oldHasData(db.legacy)) return true;
-    return Object.keys(db.days).some(function (d) { return entryHasData(db.days[d]); });
+    return Object.keys(db.days).some(function (d) { return entryHasData(db.days[d]) || !!db.days[d].day; });
   }
 
   function encodeBackup(db) {
@@ -1041,6 +1202,10 @@
       if (Object.keys(s).length) out.sets = s;
       if (Object.keys(w).length) out.weights = w;
       if (nonEmpty(e.note)) out.note = e.note;
+      if (Array.isArray(e.custom) && e.custom.length) {
+        out.custom = e.custom.map(function (c) { return Object.assign({}, c); });
+      }
+      if (e.dayChosen === true) out.dayChosen = true;
       days[date] = out;
     }
     const payload = { v: 2, days: days };
@@ -1124,6 +1289,10 @@
     } else if (entry && entry.week) {
       week = entry.week;
     }
+    if (entry && !day && !entry.phase) {
+      const entryPhase = entry.week ? phaseForWeek(Number(entry.week)) : phase;
+      if (validDay(entryPhase, entry.day)) day = entry.day;
+    }
     if (phaseForWeek(Number(week)) !== phase && !(entry && entry.phase)) {
       phase = phaseForWeek(Number(week));
     }
@@ -1194,14 +1363,25 @@
     persistUi();
   }
 
+  function isCardioPlan(plan) {
+    return !plan.exercises.some(function (x) { return x.hasWeight; });
+  }
+
+  function equivalentDay(fromPhase, fromDay, toPhase) {
+    if (validDay(toPhase, fromDay)) return fromDay;
+    const cardio = isCardioPlan(dayPlanFor(fromPhase, fromDay));
+    const suggested = suggestDay(toPhase, state.date);
+    if (suggested && validDay(toPhase, suggested) &&
+        isCardioPlan(dayPlanFor(toPhase, suggested)) === cardio) return suggested;
+    const match = DAYS[toPhase].find(function (d) { return isCardioPlan(d) === cardio; });
+    return match ? match.id : DAYS[toPhase][0].id;
+  }
+
   function applyWeek(next) {
     const nextPhase = phaseForWeek(Number(next));
     state.week = next;
+    state.day = equivalentDay(state.phase, state.day, nextPhase);
     state.phase = nextPhase;
-    if (!validDay(nextPhase, state.day)) {
-      const suggested = suggestDay(nextPhase, state.date);
-      state.day = suggested && validDay(nextPhase, suggested) ? suggested : DAYS[nextPhase][0].id;
-    }
     const e = getEntry(true);
     stampView(e);
     persistDb();
@@ -1209,14 +1389,12 @@
   }
 
   function applyPhase(next) {
+    if (!DAYS[next]) return;
+    state.day = equivalentDay(state.phase, state.day, next);
     state.phase = next;
     const n = Number(state.week);
     const range = PHASE_RANGE[next];
     if (n < range[0] || n > range[1]) state.week = String(range[0]);
-    if (!validDay(next, state.day)) {
-      const suggested = suggestDay(next, state.date);
-      state.day = suggested && validDay(next, suggested) ? suggested : DAYS[next][0].id;
-    }
     const e = getEntry(true);
     stampView(e);
     persistDb();
@@ -1228,6 +1406,7 @@
     state.day = next;
     const e = getEntry(true);
     stampView(e);
+    e.dayChosen = true;
     persistDb();
     rememberSelection();
   }
@@ -1250,9 +1429,16 @@
     return id;
   }
 
+  function planLabel(plan) {
+    if (isCardioPlan(plan)) return "有氧日";
+    if (plan.id === "upper") return "上半身重訓";
+    if (plan.id === "lower") return "下半身重訓";
+    return plan.label.split(" · ")[0];
+  }
+
   function dayLabelFor(phase, day) {
     const d = (DAYS[phase] || []).find(function (x) { return x.id === day; });
-    return d ? d.label.split(" · ")[0] : day;
+    return d ? planLabel(d) : day;
   }
 
   // 找目前日期之前，最近一次有填這個動作重量的日期；沒有的話看舊紀錄（取週次最大的）
@@ -1308,9 +1494,8 @@
       (isToday ? '<span class="today-tag">今天</span>' : (state.date > state.today ? '<span class="today-tag">之後</span>' : ""));
     document.getElementById("back-today").hidden = isToday;
 
-    document.getElementById("day-title").textContent = dayPlan.label;
-    document.getElementById("day-caption").textContent =
-      done + "/" + exercises.length + " 完成 · 第" + state.week + "週 · " + PHASE_NAME[phase];
+    document.getElementById("day-title").textContent = planLabel(dayPlan);
+    updateDayCaption();
 
     const weekSelect = document.getElementById("week-select");
     if (weekSelect.options.length === 0) {
@@ -1321,10 +1506,11 @@
     weekSelect.value = state.week;
 
     renderSeg("phase-seg", PHASE_OPTIONS, state.phase);
+    // 任何日期、任何階段都提供該階段全部的重訓與有氧選項
     renderSeg(
       "day-seg",
-      DAYS[phase].map(function (item) {
-        return { value: item.id, label: item.label.split(" · ")[0] };
+      (DAYS[phase] || DAYS.adapt).map(function (item) {
+        return { value: item.id, label: planLabel(item) };
       }),
       dayPlan.id
     );
@@ -1370,6 +1556,7 @@
       );
     }).join("");
 
+    renderCustom();
     renderHistory();
     renderLegacy();
     refreshBackupCode();
@@ -1404,9 +1591,22 @@
         const done = Object.keys(e.checks).filter(function (k) { return e.checks[k]; }).length;
         info = done + " 項完成";
       }
+      const extras = (e.custom || []).map(function (c) {
+        const summary = customSummary(c);
+        return '<span class="history-extra">自訂：' + escapeHtml(c.name) +
+          (summary ? " · " + escapeHtml(summary) : "") + (c.done ? " ✓" : "（未完成）") + "</span>";
+      }).join("") + (nonEmpty(e.note) ? '<span class="history-extra">備註：' + escapeHtml(e.note) + "</span>" : "");
+      if (e.custom && e.custom.length) {
+        const customDone = e.custom.filter(function (c) { return c.done; }).length;
+        if (plan) {
+          const total = plan.exercises.length + e.custom.length;
+          const done = plan.exercises.filter(function (x) { return e.checks[x.id]; }).length + customDone;
+          info = planLabel(plan) + " · " + done + "/" + total + " 完成";
+        }
+      }
       return '<li' + (d === state.date ? ' class="current"' : "") + '><button type="button" data-date="' + escapeAttr(d) + '">' +
         '<span class="h-date">' + escapeHtml(longDate(d)) + (d === state.today ? " · 今天" : "") + " · " + "</span>" +
-        '<span class="h-info">' + escapeHtml(info) + "</span></button></li>";
+        '<span class="h-info">' + escapeHtml(info) + "</span>" + (extras ? '<span class="history-extras">' + extras + "</span>" : "") + "</button></li>";
     }).join("");
   }
 
@@ -1495,9 +1695,11 @@
   function updateDayCaption() {
     const dayPlan = currentDayPlan();
     const entry = getEntry(false);
-    const done = dayPlan.exercises.filter(function (item) { return entry.checks[item.id]; }).length;
+    const custom = entry.custom || [];
+    const done = dayPlan.exercises.filter(function (item) { return entry.checks[item.id]; }).length +
+      custom.filter(function (c) { return c.done; }).length;
     document.getElementById("day-caption").textContent =
-      done + "/" + dayPlan.exercises.length + " 完成 · 第" + state.week + "週 · " + PHASE_NAME[state.phase];
+      done + "/" + (dayPlan.exercises.length + custom.length) + " 完成 · 第" + state.week + "週 · " + PHASE_NAME[state.phase];
   }
 
   function refreshBackupCode() {
@@ -1532,6 +1734,7 @@
       state.importMessage = "已還原舊版（依週）備份碼，放在「舊紀錄（依週）」。依日期記的內容保持不變。";
     }
     persistDb();
+    if (next.kind === "daily") customEditor = null;
     document.getElementById("import-text").value = "";
     state.importError = false;
     applyViewForDate(state.date);
@@ -1582,7 +1785,317 @@
     render();
   }
 
+  // ---------- 自訂項目（跟著日期保存，切換訓練類型也不會消失） ----------
+  let customEditor = null;
+
+  function customKey(name) {
+    return String(name || "").trim().replace(/\s+/g, " ").toLowerCase();
+  }
+
+  function customSummary(c) {
+    const bits = [];
+    if (c.type === "cardio") {
+      bits.push("有氧" + (nonEmpty(c.minutes) ? " " + c.minutes.trim() + " 分鐘" : ""));
+    } else {
+      if (nonEmpty(c.sets) && nonEmpty(c.reps)) bits.push(c.sets.trim() + " 組 × " + c.reps.trim() + " 下");
+      else if (nonEmpty(c.sets)) bits.push(c.sets.trim() + " 組");
+      else if (nonEmpty(c.reps)) bits.push(c.reps.trim() + " 下");
+      if (nonEmpty(c.weight)) bits.push(weightText(c.weight.trim()));
+    }
+    return bits.join(" · ");
+  }
+
+  function previousCustom(name, type) {
+    const key = customKey(name);
+    if (!key) return null;
+    const dates = Object.keys(state.db.days).filter(function (d) { return d < state.date; }).sort().reverse();
+    for (const d of dates) {
+      const e = state.db.days[d];
+      const label = shortDate(d) + " 週" + WEEKDAY_NAMES[weekdayOf(d)];
+      const items = e.custom || [];
+      for (let i = items.length - 1; i >= 0; i--) {
+        const c = items[i];
+        if (c.type !== type || customKey(c.name) !== key) continue;
+        if (type === "cardio" && nonEmpty(c.minutes)) return "上次：" + c.minutes.trim() + " 分鐘（" + label + "）";
+        if (type !== "cardio" && nonEmpty(c.weight)) return "上次：" + weightText(c.weight.trim()) + "（" + label + "）";
+      }
+      // 自訂項目若和課表動作同名，也顯示課表動作上次的重量
+      if (type !== "cardio") {
+        const ids = Object.keys(e.weights);
+        for (const id of ids) {
+          if (nonEmpty(e.weights[id]) && customKey(findExerciseName(id)) === key) {
+            return "上次：" + weightText(e.weights[id].trim()) + "（" + label + "）";
+          }
+        }
+      }
+    }
+    if (type !== "cardio" && state.db.legacy) {
+      let best = null;
+      const legacy = state.db.legacy.weights;
+      for (const k of Object.keys(legacy)) {
+        if (!nonEmpty(legacy[k])) continue;
+        const parsed = parseOldKey(k);
+        if (!parsed || customKey(findExerciseName(parsed.id)) !== key) continue;
+        const wk = Number(parsed.week);
+        if (!best || wk > best.week) best = { week: wk, weight: legacy[k].trim() };
+      }
+      if (best) return "上次：" + weightText(best.weight) + "（舊紀錄 第" + best.week + "週）";
+    }
+    return null;
+  }
+
+  function recentCustomItems() {
+    const seen = {};
+    const out = [];
+    const dates = Object.keys(state.db.days).sort().reverse();
+    for (const d of dates) {
+      const items = (state.db.days[d].custom || []).slice().reverse();
+      for (const c of items) {
+        const key = c.type + "|" + customKey(c.name);
+        if (seen[key]) continue;
+        seen[key] = true;
+        out.push(c);
+      }
+    }
+    return out;
+  }
+
+  function newCustomId(entry) {
+    const used = (entry.custom || []).map(function (c) { return c.id; });
+    let id;
+    do {
+      id = "c" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    } while (used.indexOf(id) !== -1);
+    return id;
+  }
+
+  function saveCustomChange() {
+    const e = getEntry(true);
+    stampView(e);
+    if (e.custom && !e.custom.length) delete e.custom;
+    persistDb();
+    render();
+  }
+
+  function openCustomEditor(id) {
+    const e = getEntry(false);
+    const existing = id ? (e.custom || []).find(function (c) { return c.id === id; }) : null;
+    customEditor = {
+      date: state.date,
+      id: existing ? existing.id : null,
+      draft: existing ? Object.assign({}, existing) : {
+        type: isCardioPlan(currentDayPlan()) ? "cardio" : "strength",
+        name: "", sets: "", reps: "", weight: "", minutes: "", note: "", done: false,
+      },
+    };
+    renderCustom();
+    document.getElementById("custom-form").scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+
+  function updateCustomEditorHints() {
+    if (!customEditor) return;
+    const d = customEditor.draft;
+    document.querySelectorAll("#custom-type button").forEach(function (b) {
+      b.setAttribute("aria-pressed", b.getAttribute("data-custom-type") === d.type ? "true" : "false");
+    });
+    document.getElementById("custom-strength-fields").hidden = d.type === "cardio";
+    document.getElementById("custom-cardio-fields").hidden = d.type !== "cardio";
+    document.getElementById("custom-name").placeholder = d.type === "cardio" ? "例如：跑步機快走" : "例如：腹部捲腹機";
+    const prev = previousCustom(d.name, d.type);
+    const el = document.getElementById("custom-form-last");
+    el.hidden = !prev;
+    el.textContent = prev || "";
+  }
+
+  function renderCustom() {
+    if (customEditor && customEditor.date !== state.date) customEditor = null;
+    const e = getEntry(false);
+    const items = e.custom || [];
+    document.getElementById("custom-list").innerHTML = items.map(function (c) {
+      const prev = previousCustom(c.name, c.type);
+      const summary = customSummary(c) || (c.type === "cardio" ? "有氧" : "重訓");
+      return '<div class="custom-row" data-custom-id="' + escapeAttr(c.id) + '">' +
+        '<div class="custom-main">' +
+          '<button type="button" class="check-hit" data-custom-action="toggle" data-custom-id="' + escapeAttr(c.id) + '"' +
+            ' role="checkbox" aria-checked="' + (c.done ? "true" : "false") + '" aria-pressed="' + (c.done ? "true" : "false") + '"' +
+            ' aria-label="' + escapeAttr(c.name) + ' 完成">' +
+            '<span class="box">' + (c.done ? '<svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 7.2 5.6 10.2 11.5 3.8" fill="none" stroke="#fffdf8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' : "") + '</span>' +
+          '</button>' +
+          '<div class="ex-info"><div class="name">' + escapeHtml(c.name) + '</div>' +
+            '<div class="lead">' + escapeHtml(summary) + '</div>' +
+            (nonEmpty(c.note) ? '<div class="detail">' + escapeHtml(c.note) + '</div>' : '') +
+            (prev ? '<div class="custom-last">' + escapeHtml(prev) + '</div>' : '') +
+          '</div>' +
+        '</div>' +
+        '<div class="custom-actions">' +
+          '<button type="button" data-custom-action="edit" data-custom-id="' + escapeAttr(c.id) + '">編輯</button>' +
+          '<button type="button" class="delete" data-custom-action="delete" data-custom-id="' + escapeAttr(c.id) + '">刪除</button>' +
+        '</div>' +
+      '</div>';
+    }).join("");
+
+    const recent = recentCustomItems();
+    const form = document.getElementById("custom-form");
+    form.hidden = !customEditor;
+    document.getElementById("custom-add").hidden = !!customEditor;
+    if (customEditor) {
+      const d = customEditor.draft;
+      document.getElementById("custom-form-title").textContent =
+        (customEditor.id ? "編輯項目 · " : "新增項目 · ") + shortDate(state.date);
+      document.getElementById("custom-save").textContent = customEditor.id ? "儲存修改" : "加入";
+      form.querySelectorAll("[data-custom]").forEach(function (input) {
+        input.value = d[input.getAttribute("data-custom")] || "";
+      });
+      document.getElementById("custom-error").hidden = true;
+      const todayKeys = items.map(function (c) { return c.type + "|" + customKey(c.name); });
+      const quick = recent.filter(function (c) {
+        return todayKeys.indexOf(c.type + "|" + customKey(c.name)) === -1;
+      }).slice(0, 8);
+      document.getElementById("custom-recent-wrap").hidden = !!customEditor.id || quick.length === 0;
+      document.getElementById("custom-recent").innerHTML = quick.map(function (c, i) {
+        return '<button type="button" data-recent-name="' + escapeAttr(c.name) + '" data-recent-type="' + escapeAttr(c.type) + '">＋ ' +
+          escapeHtml(c.name) + '</button>';
+      }).join("");
+      const names = [];
+      recent.forEach(function (c) { if (names.indexOf(c.name) === -1) names.push(c.name); });
+      document.getElementById("custom-names").innerHTML = names.map(function (n) {
+        return '<option value="' + escapeAttr(n) + '"></option>';
+      }).join("");
+      updateCustomEditorHints();
+    }
+    const note = document.getElementById("day-note");
+    if (note.value !== (e.note || "")) note.value = e.note || "";
+  }
+
+  function bindCustomEvents() {
+    document.getElementById("add-custom-top").addEventListener("click", function () {
+      if (customEditor && customEditor.date === state.date) {
+        document.getElementById("custom-form").scrollIntoView({ behavior: "smooth", block: "center" });
+      } else openCustomEditor(null);
+    });
+    document.getElementById("custom-add").addEventListener("click", function () { openCustomEditor(null); });
+    document.getElementById("custom-cancel").addEventListener("click", function () {
+      customEditor = null;
+      renderCustom();
+    });
+
+    const form = document.getElementById("custom-form");
+    form.addEventListener("input", function (ev) {
+      if (!customEditor) return;
+      const field = ev.target.getAttribute("data-custom");
+      if (!field) return;
+      customEditor.draft[field] = ev.target.value;
+      if (field === "name") document.getElementById("custom-error").hidden = true;
+      updateCustomEditorHints();
+    });
+    document.getElementById("custom-name").addEventListener("change", function () {
+      if (!customEditor || customEditor.id) return;
+      const key = customKey(customEditor.draft.name);
+      const matches = recentCustomItems().filter(function (c) { return customKey(c.name) === key; });
+      if (matches.length && !matches.some(function (c) { return c.type === customEditor.draft.type; })) {
+        customEditor.draft.type = matches[0].type;
+        updateCustomEditorHints();
+      }
+    });
+    document.getElementById("custom-type").addEventListener("click", function (ev) {
+      const b = ev.target.closest("button[data-custom-type]");
+      if (!b || !customEditor) return;
+      customEditor.draft.type = b.getAttribute("data-custom-type");
+      updateCustomEditorHints();
+    });
+    document.getElementById("custom-recent").addEventListener("click", function (ev) {
+      const b = ev.target.closest("button[data-recent-name]");
+      if (!b || !customEditor || customEditor.date !== state.date) return;
+      const name = b.getAttribute("data-recent-name");
+      const type = b.getAttribute("data-recent-type");
+      const e = getEntry(true);
+      if (!e.custom) e.custom = [];
+      // 只帶入名稱與類型；之前的重量留在「上次」提示，不自動填入
+      e.custom.push({ id: newCustomId(e), type: type, name: name, done: false });
+      customEditor = null;
+      saveCustomChange();
+      // 直接打開編輯，方便填今天的組數與重量
+      const added = getEntry(false).custom[getEntry(false).custom.length - 1];
+      openCustomEditor(added.id);
+    });
+
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      if (!customEditor) return;
+      if (customEditor.date !== state.date) {
+        customEditor = null;
+        renderCustom();
+        return;
+      }
+      form.querySelectorAll("[data-custom]").forEach(function (input) {
+        customEditor.draft[input.getAttribute("data-custom")] = input.value;
+      });
+      const d = customEditor.draft;
+      const name = String(d.name || "").trim();
+      if (!name) {
+        const err = document.getElementById("custom-error");
+        err.textContent = "請輸入項目名稱。";
+        err.hidden = false;
+        document.getElementById("custom-name").focus();
+        return;
+      }
+      const e = getEntry(true);
+      if (!e.custom) e.custom = [];
+      const existing = customEditor.id ? e.custom.find(function (c) { return c.id === customEditor.id; }) : null;
+      const item = {
+        id: existing ? existing.id : newCustomId(e),
+        type: d.type === "cardio" ? "cardio" : "strength",
+        name: name,
+        done: existing ? !!existing.done : false,
+        note: String(d.note || "").trim(),
+      };
+      if (item.type === "cardio") {
+        item.minutes = String(d.minutes || "").trim();
+      } else {
+        item.sets = String(d.sets || "").trim();
+        item.reps = String(d.reps || "").trim();
+        item.weight = String(d.weight || "").trim();
+      }
+      if (existing) e.custom[e.custom.indexOf(existing)] = item;
+      else e.custom.push(item);
+      customEditor = null;
+      saveCustomChange();
+    });
+
+    document.getElementById("custom-list").addEventListener("click", function (ev) {
+      const b = ev.target.closest("button[data-custom-action]");
+      if (!b) return;
+      const e = getEntry(false);
+      const id = b.getAttribute("data-custom-id");
+      const item = (e.custom || []).find(function (c) { return c.id === id; });
+      if (!item) return;
+      const action = b.getAttribute("data-custom-action");
+      if (action === "toggle") {
+        item.done = !item.done;
+        saveCustomChange();
+      } else if (action === "edit") {
+        openCustomEditor(id);
+      } else if (action === "delete") {
+        if (!window.confirm("確定要刪除「" + item.name + "」嗎？")) return;
+        e.custom = e.custom.filter(function (c) { return c.id !== id; });
+        if (customEditor && customEditor.id === id) customEditor = null;
+        saveCustomChange();
+      }
+    });
+
+    document.getElementById("day-note").addEventListener("input", function (ev) {
+      const e = getEntry(true);
+      stampView(e);
+      if (ev.target.value === "") delete e.note;
+      else e.note = ev.target.value;
+      persistDb();
+      refreshBackupCode();
+      renderHistory();
+    });
+  }
+
   function bindEvents() {
+    bindCustomEvents();
     document.getElementById("week-select").addEventListener("change", function (e) {
       applyWeek(e.target.value);
       render();
