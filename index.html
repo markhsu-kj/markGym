@@ -347,6 +347,107 @@
       text-align: center;
       padding: 8px 8px 16px;
     }
+    .date-nav {
+      display: flex;
+      align-items: stretch;
+      gap: 8px;
+      margin: 4px 0 8px;
+    }
+    .date-nav button {
+      flex: 0 0 auto;
+      padding: 0 12px;
+      font-weight: 600;
+    }
+    .date-nav input[type="date"] {
+      flex: 1 1 auto;
+      min-width: 0;
+      font-family: inherit;
+      font-size: 16px;
+      min-height: 44px;
+      border-radius: 12px;
+      border: 1px solid var(--line-strong);
+      background: #fff;
+      color: var(--ink);
+      padding: 8px 10px;
+    }
+    .date-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin: 0 0 6px;
+      min-height: 32px;
+    }
+    .date-line .date-label {
+      font-weight: 650;
+      font-size: 15px;
+    }
+    .date-line .date-label .today-tag {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 650;
+    }
+    button.small {
+      min-height: 36px;
+      padding: 0 12px;
+      font-size: 14px;
+    }
+    .ex-fields .last-weight {
+      font-size: 12px;
+      color: var(--accent);
+      max-width: 7.5rem;
+      line-height: 1.3;
+      white-space: normal;
+    }
+    .history-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .history-list li { border-top: 1px solid var(--line); }
+    .history-list li:first-child { border-top: 0; }
+    .history-list button {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 8px 2px;
+      text-align: left;
+      border-radius: 0;
+    }
+    .history-list .h-date { font-weight: 650; }
+    .history-list .h-info {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: right;
+    }
+    .history-list li.current .h-date { color: var(--accent); }
+    .legacy-week { margin: 0 0 12px; }
+    .legacy-week h3 {
+      font-size: 15px;
+      margin: 10px 0 4px;
+    }
+    .legacy-week ul {
+      margin: 0;
+      padding-left: 1.15rem;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    details.legacy summary {
+      cursor: pointer;
+      font-weight: 650;
+      font-size: 1.1rem;
+      min-height: 32px;
+    }
+    details.legacy .caption { margin-top: 6px; }
   </style>
 </head>
 <body>
@@ -411,7 +512,15 @@
           <h2 id="day-title">重訓日</h2>
           <p class="caption" id="day-caption"></p>
         </div>
-        <button type="button" id="reset-day" class="ghost">重設本日</button>
+      </div>
+      <div class="date-nav">
+        <button type="button" id="prev-day" aria-label="前一天">‹ 前一天</button>
+        <input type="date" id="date-input" aria-label="選擇日期">
+        <button type="button" id="next-day" aria-label="後一天">後一天 ›</button>
+      </div>
+      <div class="date-line">
+        <span class="date-label" id="date-label"></span>
+        <button type="button" class="ghost small" id="back-today" hidden>回到今天</button>
       </div>
       <label class="field">
         <span class="label">週次</span>
@@ -419,13 +528,28 @@
       </label>
       <div class="seg" id="phase-seg" role="tablist" aria-label="階段"></div>
       <div class="seg" id="day-seg" role="tablist" aria-label="訓練日"></div>
-      <p class="help">點左邊方框就可打勾；打勾、組數與實際重量會依週次分開記在這支手機上，並記住你上次選的週次、階段和訓練日。重設本日會清掉打勾和組數，重量紀錄會保留。要換手機時，到頁面下方複製備份碼。</p>
+      <p class="help">點左邊方框就可打勾；打勾、組數與實際重量會依日期分開記在這支手機上。每次打開都是今天的紀錄，新的一天自動是空白的，不用重設。會記住你上次選的週次、階段和訓練日。每個重量欄位旁會顯示上一次這個動作的重量。要看或修改以前的紀錄，用上面的前一天、後一天或日期選日期。要換手機時，到頁面下方複製備份碼。</p>
       <div class="ex-list" id="exercise-list"></div>
+    </section>
+
+    <section class="card" id="history-card">
+      <h2>紀錄</h2>
+      <p class="caption">有填過的日期，點一下就能打開查看或修改。</p>
+      <ul class="history-list" id="history-list"></ul>
+      <p class="help" id="history-empty">還沒有任何日期的紀錄。</p>
+    </section>
+
+    <section class="card" id="legacy-card" hidden>
+      <details class="legacy">
+        <summary>舊紀錄（依週）</summary>
+        <p class="caption">改成每日紀錄之前，依週次存的打勾、組數和重量。這裡只能看，原本的資料沒有刪除。這些重量也會當作「上次」顯示。</p>
+        <div id="legacy-body"></div>
+      </details>
     </section>
 
     <section class="card">
       <h2>換手機帶紀錄</h2>
-      <p class="help">這不是自動同步，也不會連到雲端。進度只存在你正在用的這支手機。換手機前，在舊手機複製下面的備份碼，用訊息或備忘錄傳到新手機，打開同一頁後貼上再按還原，就會接上原本的打勾、組數和重量。還原會取代這支手機上的課表紀錄。沒有組數的舊備份碼也能還原。在 Grok Bot App 課表頁產生的備份碼也可以在這裡還原。</p>
+      <p class="help">這不是自動同步，也不會連到雲端。進度只存在你正在用的這支手機。換手機前，在舊手機複製下面的備份碼，用訊息或備忘錄傳到新手機，打開同一頁後貼上再按還原，就會接上原本的打勾、組數和重量。還原會取代這支手機上的課表紀錄。沒有組數的舊備份碼也能還原，以前依週次存的舊備份碼也可以還原，會放進「舊紀錄（依週）」。在 Grok Bot App 課表頁產生的備份碼也可以在這裡還原。</p>
       <pre class="backup-code" id="backup-code" hidden></pre>
       <button type="button" class="ghost" id="copy-backup" hidden>複製備份碼</button>
       <label class="field">
@@ -440,8 +564,13 @@
   </div>
 
   <script>
-  const STORAGE_KEY = "world-gym-12wk-v1";
-  const UI_KEY = "world-gym-12wk-ui-v1";
+  // ---- 儲存位置 ----
+  // 舊版（依週）：保留不刪，只用來搬移與顯示「舊紀錄（依週）」
+  const OLD_STORAGE_KEY = "world-gym-12wk-v1";
+  const OLD_UI_KEY = "world-gym-12wk-ui-v1";
+  // 新版（依日期）
+  const STORAGE_KEY = "world-gym-daily-v2";
+  const UI_KEY = "world-gym-daily-ui-v2";
 
   const WEEK_OPTIONS = [
     { value: "1", label: "第1週" },
@@ -635,19 +764,12 @@
     ],
   };
 
+
   function phaseForWeek(week) {
     const n = Number(week);
     if (n <= 4) return "adapt";
     if (n <= 8) return "progress";
     return "strengthen";
-  }
-
-  function itemKey(week, phase, day, id) {
-    return week + ":" + phase + ":" + day + ":" + id;
-  }
-
-  function emptySaved() {
-    return { checks: {}, weights: {}, sets: {} };
   }
 
   function isRecord(value) {
@@ -668,11 +790,84 @@
     if (!isRecord(value)) return out;
     for (const key of Object.keys(value)) {
       if (typeof value[key] === "string") out[key] = value[key];
+      else if (typeof value[key] === "number") out[key] = String(value[key]);
     }
     return out;
   }
 
-  function parseSaved(value) {
+  function nonEmpty(value) {
+    return typeof value === "string" && value.trim() !== "";
+  }
+
+  // ---------- 日期（以台北時間為準） ----------
+  const WEEKDAY_NAMES = ["日", "一", "二", "三", "四", "五", "六"];
+
+  function todayStr() {
+    try {
+      const parts = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Taipei", year: "numeric", month: "2-digit", day: "2-digit",
+      }).formatToParts(new Date());
+      const get = function (t) { return parts.find(function (p) { return p.type === t; }).value; };
+      return get("year") + "-" + get("month") + "-" + get("day");
+    } catch (e) {
+      const d = new Date();
+      return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+    }
+  }
+
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+  function isDateStr(value) {
+    if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+    const d = new Date(value + "T00:00:00Z");
+    return !isNaN(d.getTime()) && d.toISOString().slice(0, 10) === value;
+  }
+
+  function addDays(dateStr, n) {
+    const d = new Date(dateStr + "T00:00:00Z");
+    d.setUTCDate(d.getUTCDate() + n);
+    return d.toISOString().slice(0, 10);
+  }
+
+  function weekdayOf(dateStr) {
+    return new Date(dateStr + "T00:00:00Z").getUTCDay();
+  }
+
+  function shortDate(dateStr) {
+    const p = dateStr.split("-");
+    return Number(p[1]) + "/" + Number(p[2]);
+  }
+
+  function longDate(dateStr) {
+    const p = dateStr.split("-");
+    return Number(p[0]) + "/" + Number(p[1]) + "/" + Number(p[2]) + "（" + WEEKDAY_NAMES[weekdayOf(dateStr)] + "）";
+  }
+
+  // 依星期幾建議訓練日；休息日回傳 null（沿用上次選的）
+  function suggestDay(phase, dateStr) {
+    const wd = weekdayOf(dateStr);
+    if (phase === "adapt") {
+      if (wd === 1 || wd === 3 || wd === 5) return "train";
+      if (wd === 2 || wd === 4 || wd === 6) return "weekend";
+      return null;
+    }
+    if (phase === "progress") {
+      if (wd === 1 || wd === 4) return "upper";
+      if (wd === 2 || wd === 5) return "lower";
+      if (wd === 6) return "sat";
+      return null;
+    }
+    if (phase === "strengthen") {
+      if (wd === 1 || wd === 4) return "upper";
+      if (wd === 2 || wd === 5) return "lower";
+      if (wd === 3 || wd === 6) return "cardio";
+      return null;
+    }
+    return null;
+  }
+
+  // ---------- 舊版（依週）資料 ----------
+  function parseOldSaved(value) {
     if (!isRecord(value)) return null;
     if (value.v === 1 && (isRecord(value.c) || isRecord(value.w) || isRecord(value.s))) {
       return { checks: boolMap(value.c), weights: stringMap(value.w), sets: stringMap(value.s) };
@@ -683,19 +878,84 @@
     return null;
   }
 
-  function loadSaved() {
+  function emptyOld() {
+    return { checks: {}, weights: {}, sets: {} };
+  }
+
+  function oldHasData(old) {
+    if (!old) return false;
+    return (
+      Object.keys(old.checks).some(function (k) { return old.checks[k]; }) ||
+      Object.keys(old.weights).some(function (k) { return nonEmpty(old.weights[k]); }) ||
+      Object.keys(old.sets).some(function (k) { return nonEmpty(old.sets[k]); })
+    );
+  }
+
+  function parseOldKey(key) {
+    const parts = String(key).split(":");
+    if (parts.length < 4) return null;
+    return { week: parts[0], phase: parts[1], day: parts[2], id: parts.slice(3).join(":") };
+  }
+
+  // ---------- 新版（依日期）資料 ----------
+  // db = { v: 2, days: { "YYYY-MM-DD": { phase, week, day, checks:{id:true}, sets:{id:""}, weights:{id:""} } },
+  //        legacy: { checks: {"週:階段:日:動作":true}, sets:{}, weights:{} } | null,
+  //        migratedAt: "YYYY-MM-DD" | null }
+  function emptyDb() {
+    return { v: 2, days: {}, legacy: null, migratedAt: null };
+  }
+
+  function cleanEntry(raw) {
+    const e = { checks: {}, sets: {}, weights: {} };
+    if (!isRecord(raw)) return e;
+    e.checks = boolMap(raw.checks || raw.c);
+    e.sets = stringMap(raw.sets || raw.s);
+    e.weights = stringMap(raw.weights || raw.w);
+    if (typeof raw.phase === "string" && DAYS[raw.phase]) e.phase = raw.phase;
+    if (raw.week !== undefined && WEEK_OPTIONS.some(function (o) { return o.value === String(raw.week); })) e.week = String(raw.week);
+    if (typeof raw.day === "string") e.day = raw.day;
+    if (typeof raw.note === "string" && raw.note !== "") e.note = raw.note;
+    return e;
+  }
+
+  function entryHasData(e) {
+    if (!e) return false;
+    return (
+      Object.keys(e.checks).some(function (k) { return e.checks[k]; }) ||
+      Object.keys(e.sets).some(function (k) { return nonEmpty(e.sets[k]); }) ||
+      Object.keys(e.weights).some(function (k) { return nonEmpty(e.weights[k]); }) ||
+      nonEmpty(e.note)
+    );
+  }
+
+  function parseDb(value) {
+    if (!isRecord(value)) return null;
+    const src = isRecord(value.days) ? value : (isRecord(value.d) ? { days: value.d, legacy: value.l, migratedAt: value.m } : null);
+    if (!src) return null;
+    const db = emptyDb();
+    for (const date of Object.keys(src.days)) {
+      if (!isDateStr(date)) continue;
+      db.days[date] = cleanEntry(src.days[date]);
+    }
+    const legacy = parseOldSaved(src.legacy);
+    db.legacy = oldHasData(legacy) ? legacy : null;
+    if (typeof src.migratedAt === "string") db.migratedAt = src.migratedAt;
+    return db;
+  }
+
+  function readJson(key) {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return emptySaved();
-      return parseSaved(JSON.parse(raw)) || emptySaved();
+      const raw = localStorage.getItem(key);
+      if (!raw) return null;
+      return JSON.parse(raw);
     } catch (e) {
-      return emptySaved();
+      return null;
     }
   }
 
-  function persistSaved(saved) {
+  function persistDb() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state.db));
       return true;
     } catch (e) {
       setStorageStatus(false);
@@ -703,28 +963,36 @@
     }
   }
 
-  function loadUi() {
-    try {
-      const raw = localStorage.getItem(UI_KEY);
-      if (!raw) return null;
-      const data = JSON.parse(raw);
-      const week = String(data.week || "");
-      const phase = data.phase;
-      const day = data.day;
-      if (!WEEK_OPTIONS.some(function (o) { return o.value === week; })) return null;
-      if (!DAYS[phase]) return null;
-      return { week: week, phase: phase, day: day };
-    } catch (e) {
-      return null;
+  function loadDb() {
+    let db = parseDb(readJson(STORAGE_KEY));
+    if (db) return db;
+    // 第一次用新版：把舊的依週資料搬進 legacy，舊的 key 保留不動
+    db = emptyDb();
+    const old = parseOldSaved(readJson(OLD_STORAGE_KEY));
+    if (oldHasData(old)) {
+      db.legacy = old;
+      db.migratedAt = todayStr();
     }
+    return db;
+  }
+
+  function loadUi() {
+    const data = readJson(UI_KEY) || readJson(OLD_UI_KEY);
+    if (!isRecord(data)) return null;
+    const week = String(data.week || "");
+    const phase = data.phase;
+    const day = data.day;
+    if (!WEEK_OPTIONS.some(function (o) { return o.value === week; })) return null;
+    if (!DAYS[phase]) return null;
+    return { week: week, phase: phase, day: day };
   }
 
   function persistUi() {
     try {
       localStorage.setItem(UI_KEY, JSON.stringify({
-        week: state.week,
-        phase: state.phase,
-        day: state.day,
+        week: state.lastWeek,
+        phase: state.lastPhase,
+        day: state.lastDay,
       }));
       return true;
     } catch (e) {
@@ -733,14 +1001,7 @@
     }
   }
 
-  function hasBackupData(saved) {
-    return (
-      Object.keys(saved.checks).some(function (key) { return saved.checks[key]; }) ||
-      Object.keys(saved.weights).some(function (key) { return saved.weights[key].trim() !== ""; }) ||
-      Object.keys(saved.sets).some(function (key) { return saved.sets[key].trim() !== ""; })
-    );
-  }
-
+  // ---------- 備份碼 ----------
   function toBase64Url(text) {
     const bytes = new TextEncoder().encode(text);
     let binary = "";
@@ -757,47 +1018,147 @@
     return new TextDecoder().decode(bytes);
   }
 
-  function encodeBackup(saved) {
-    const checks = {};
-    const weights = {};
-    const sets = {};
-    for (const key of Object.keys(saved.checks)) {
-      if (saved.checks[key]) checks[key] = true;
-    }
-    for (const key of Object.keys(saved.weights)) {
-      if (saved.weights[key].trim() !== "") weights[key] = saved.weights[key];
-    }
-    for (const key of Object.keys(saved.sets)) {
-      if (saved.sets[key].trim() !== "") sets[key] = saved.sets[key];
-    }
-    return "WG1." + toBase64Url(JSON.stringify({ v: 1, c: checks, w: weights, s: sets }));
+  function dbHasData(db) {
+    if (db.legacy && oldHasData(db.legacy)) return true;
+    return Object.keys(db.days).some(function (d) { return entryHasData(db.days[d]); });
   }
 
+  function encodeBackup(db) {
+    const days = {};
+    for (const date of Object.keys(db.days).sort()) {
+      const e = db.days[date];
+      if (!entryHasData(e) && !e.day) continue;
+      const out = {};
+      if (e.phase) out.phase = e.phase;
+      if (e.week) out.week = e.week;
+      if (e.day) out.day = e.day;
+      const c = boolMap(e.checks);
+      const s = {};
+      const w = {};
+      for (const k of Object.keys(e.sets)) if (nonEmpty(e.sets[k])) s[k] = e.sets[k];
+      for (const k of Object.keys(e.weights)) if (nonEmpty(e.weights[k])) w[k] = e.weights[k];
+      if (Object.keys(c).length) out.checks = c;
+      if (Object.keys(s).length) out.sets = s;
+      if (Object.keys(w).length) out.weights = w;
+      if (nonEmpty(e.note)) out.note = e.note;
+      days[date] = out;
+    }
+    const payload = { v: 2, days: days };
+    if (db.legacy && oldHasData(db.legacy)) {
+      const old = db.legacy;
+      const c = boolMap(old.checks);
+      const w = {};
+      const s = {};
+      for (const k of Object.keys(old.weights)) if (nonEmpty(old.weights[k])) w[k] = old.weights[k];
+      for (const k of Object.keys(old.sets)) if (nonEmpty(old.sets[k])) s[k] = old.sets[k];
+      payload.legacy = { checks: c, weights: w, sets: s };
+    }
+    if (db.migratedAt) payload.migratedAt = db.migratedAt;
+    return "WG2." + toBase64Url(JSON.stringify(payload));
+  }
+
+  // 回傳 { kind: "daily", db } 或 { kind: "weekly", old } 或 null
   function decodeBackup(code) {
-    const trimmed = code.trim();
+    const trimmed = String(code || "").replace(/\s+/g, "");
     if (!trimmed) return null;
     try {
-      if (trimmed.startsWith("{")) return parseSaved(JSON.parse(trimmed));
-      const body = trimmed.replace(/^WG1\./i, "");
-      return parseSaved(JSON.parse(fromBase64Url(body)));
+      let data;
+      let prefix = "";
+      if (trimmed.startsWith("{")) {
+        data = JSON.parse(trimmed);
+      } else {
+        const m = trimmed.match(/^(WG\d)\./i);
+        if (m) prefix = m[1].toUpperCase();
+        data = JSON.parse(fromBase64Url(trimmed.replace(/^WG\d\./i, "")));
+      }
+      if (prefix === "WG2" || (isRecord(data) && (data.v === 2 || isRecord(data.days)))) {
+        const db = parseDb(data);
+        return db ? { kind: "daily", db: db } : null;
+      }
+      const old = parseOldSaved(data);
+      return old ? { kind: "weekly", old: old } : null;
     } catch (e) {
       return null;
     }
   }
 
+  // ---------- 狀態 ----------
   const state = {
+    db: emptyDb(),
+    date: "",
+    today: "",
     week: "1",
     phase: "adapt",
     day: "train",
-    saved: emptySaved(),
+    lastWeek: "1",
+    lastPhase: "adapt",
+    lastDay: "train",
     importMessage: "",
     importError: false,
     storageOk: true,
   };
 
+  function dayPlanFor(phase, day) {
+    const days = DAYS[phase] || DAYS.adapt;
+    return days.find(function (item) { return item.id === day; }) || days[0];
+  }
+
   function currentDayPlan() {
-    const days = DAYS[state.phase];
-    return days.find(function (item) { return item.id === state.day; }) || days[0];
+    return dayPlanFor(state.phase, state.day);
+  }
+
+  function validDay(phase, day) {
+    return !!day && (DAYS[phase] || []).some(function (d) { return d.id === day; });
+  }
+
+  // 決定某個日期要顯示的週次、階段、訓練日
+  function applyViewForDate(dateStr) {
+    const entry = state.db.days[dateStr];
+    let week = state.lastWeek;
+    let phase = state.lastPhase;
+    let day = null;
+    if (entry && entry.phase && DAYS[entry.phase]) {
+      phase = entry.phase;
+      if (entry.week) week = entry.week;
+      if (validDay(phase, entry.day)) day = entry.day;
+    } else if (entry && entry.week) {
+      week = entry.week;
+    }
+    if (phaseForWeek(Number(week)) !== phase && !(entry && entry.phase)) {
+      phase = phaseForWeek(Number(week));
+    }
+    if (!day) {
+      const suggested = suggestDay(phase, dateStr);
+      if (suggested && validDay(phase, suggested)) day = suggested;
+      else if (validDay(phase, state.lastDay)) day = state.lastDay;
+      else day = DAYS[phase][0].id;
+    }
+    state.date = dateStr;
+    state.week = week;
+    state.phase = phase;
+    state.day = day;
+  }
+
+  function getEntry(create) {
+    let e = state.db.days[state.date];
+    if (!e && create) {
+      e = { checks: {}, sets: {}, weights: {} };
+      state.db.days[state.date] = e;
+    }
+    return e || { checks: {}, sets: {}, weights: {} };
+  }
+
+  function stampView(e) {
+    e.phase = state.phase;
+    e.week = state.week;
+    e.day = state.day;
+  }
+
+  function pruneEntry() {
+    const e = state.db.days[state.date];
+    if (e && !entryHasData(e) && !e.pinned) {
+      // 保留選擇的訓練日，讓同一天再打開時維持；沒資料就不列入紀錄
+    }
   }
 
   function setStorageStatus(ok) {
@@ -826,15 +1187,25 @@
     }
   }
 
+  function rememberSelection() {
+    state.lastWeek = state.week;
+    state.lastPhase = state.phase;
+    state.lastDay = state.day;
+    persistUi();
+  }
+
   function applyWeek(next) {
     const nextPhase = phaseForWeek(Number(next));
     state.week = next;
     state.phase = nextPhase;
-    const nextDays = DAYS[nextPhase];
-    if (!nextDays.some(function (item) { return item.id === state.day; })) {
-      state.day = nextDays[0].id;
+    if (!validDay(nextPhase, state.day)) {
+      const suggested = suggestDay(nextPhase, state.date);
+      state.day = suggested && validDay(nextPhase, suggested) ? suggested : DAYS[nextPhase][0].id;
     }
-    persistUi();
+    const e = getEntry(true);
+    stampView(e);
+    persistDb();
+    rememberSelection();
   }
 
   function applyPhase(next) {
@@ -842,21 +1213,82 @@
     const n = Number(state.week);
     const range = PHASE_RANGE[next];
     if (n < range[0] || n > range[1]) state.week = String(range[0]);
-    const nextDays = DAYS[next];
-    if (!nextDays.some(function (item) { return item.id === state.day; })) {
-      state.day = nextDays[0].id;
+    if (!validDay(next, state.day)) {
+      const suggested = suggestDay(next, state.date);
+      state.day = suggested && validDay(next, suggested) ? suggested : DAYS[next][0].id;
     }
-    persistUi();
+    const e = getEntry(true);
+    stampView(e);
+    persistDb();
+    rememberSelection();
   }
 
+  function applyDay(next) {
+    if (!validDay(state.phase, next)) return;
+    state.day = next;
+    const e = getEntry(true);
+    stampView(e);
+    persistDb();
+    rememberSelection();
+  }
+
+  function goToDate(dateStr) {
+    if (!isDateStr(dateStr)) return;
+    state.today = todayStr();
+    applyViewForDate(dateStr);
+    render();
+  }
+
+  // ---------- 上次重量 ----------
+  function findExerciseName(id) {
+    for (const phase of Object.keys(DAYS)) {
+      for (const d of DAYS[phase]) {
+        const ex = d.exercises.find(function (x) { return x.id === id; });
+        if (ex) return ex.name;
+      }
+    }
+    return id;
+  }
+
+  function dayLabelFor(phase, day) {
+    const d = (DAYS[phase] || []).find(function (x) { return x.id === day; });
+    return d ? d.label.split(" · ")[0] : day;
+  }
+
+  // 找目前日期之前，最近一次有填這個動作重量的日期；沒有的話看舊紀錄（取週次最大的）
+  function previousWeight(id) {
+    const dates = Object.keys(state.db.days).filter(function (d) { return d < state.date; }).sort().reverse();
+    for (const d of dates) {
+      const w = state.db.days[d].weights[id];
+      if (nonEmpty(w)) return { weight: w.trim(), label: shortDate(d) + " 週" + WEEKDAY_NAMES[weekdayOf(d)] };
+    }
+    const legacy = state.db.legacy;
+    if (legacy) {
+      let best = null;
+      for (const key of Object.keys(legacy.weights)) {
+        if (!nonEmpty(legacy.weights[key])) continue;
+        const p = parseOldKey(key);
+        if (!p || p.id !== id) continue;
+        const wk = Number(p.week);
+        if (!best || wk > best.week) best = { week: wk, weight: legacy.weights[key].trim() };
+      }
+      if (best) return { weight: best.weight, label: "舊紀錄 第" + best.week + "週" };
+    }
+    return null;
+  }
+
+  function weightText(w) {
+    return /[a-zA-Z\u4e00-\u9fff]/.test(w) ? w : w + " kg";
+  }
+
+  // ---------- 畫面 ----------
   function render() {
     const phase = state.phase;
     const dayPlan = currentDayPlan();
     state.day = dayPlan.id;
     const exercises = dayPlan.exercises;
-    const done = exercises.filter(function (item) {
-      return state.saved.checks[itemKey(state.week, state.phase, dayPlan.id, item.id)];
-    }).length;
+    const entry = getEntry(false);
+    const done = exercises.filter(function (item) { return entry.checks[item.id]; }).length;
 
     const metrics = METRICS[phase];
     document.getElementById("metrics").innerHTML = metrics.map(function (m) {
@@ -867,6 +1299,14 @@
     document.getElementById("week-table").innerHTML = WEEK_TABLE[phase].map(function (row) {
       return "<tr><td>" + escapeHtml(row[0]) + "</td><td>" + escapeHtml(row[1]) + "</td></tr>";
     }).join("");
+
+    const dateInput = document.getElementById("date-input");
+    dateInput.value = state.date;
+    const isToday = state.date === state.today;
+    document.getElementById("date-label").innerHTML =
+      escapeHtml(longDate(state.date)) +
+      (isToday ? '<span class="today-tag">今天</span>' : (state.date > state.today ? '<span class="today-tag">之後</span>' : ""));
+    document.getElementById("back-today").hidden = isToday;
 
     document.getElementById("day-title").textContent = dayPlan.label;
     document.getElementById("day-caption").textContent =
@@ -890,11 +1330,11 @@
     );
 
     document.getElementById("exercise-list").innerHTML = exercises.map(function (item) {
-      const key = itemKey(state.week, state.phase, dayPlan.id, item.id);
-      const checked = !!state.saved.checks[key];
-      const sets = state.saved.sets[key] || "";
-      const weight = state.saved.weights[key] || "";
+      const checked = !!entry.checks[item.id];
+      const sets = entry.sets[item.id] || "";
+      const weight = entry.weights[item.id] || "";
       const lead = item.lead + (item.suggested ? " · " + item.suggested : "");
+      const prev = item.hasWeight ? previousWeight(item.id) : null;
       return (
         '<div class="ex-row" data-id="' + escapeAttr(item.id) + '">' +
           '<button type="button" class="check-hit" data-action="toggle" data-id="' + escapeAttr(item.id) + '"' +
@@ -918,13 +1358,20 @@
             (item.hasWeight
               ? '<label><span>實際重量</span><input class="weight" type="text" inputmode="decimal" data-field="weights" data-id="' +
                 escapeAttr(item.id) + '" value="' + escapeAttr(weight) + '" placeholder="kg" aria-label="' +
-                escapeAttr(item.name) + ' 實際重量"></label>'
+                escapeAttr(item.name) + ' 實際重量">' +
+                (prev
+                  ? '<span class="last-weight" data-last-for="' + escapeAttr(item.id) + '">上次：' +
+                    escapeHtml(weightText(prev.weight)) + "（" + escapeHtml(prev.label) + "）</span>"
+                  : "") +
+                "</label>"
               : "") +
           "</div>" +
         "</div>"
       );
     }).join("");
 
+    renderHistory();
+    renderLegacy();
     refreshBackupCode();
 
     const msg = document.getElementById("import-msg");
@@ -937,6 +1384,72 @@
       msg.textContent = "";
       msg.className = "msg";
     }
+  }
+
+  function renderHistory() {
+    const list = document.getElementById("history-list");
+    const empty = document.getElementById("history-empty");
+    const dates = Object.keys(state.db.days).filter(function (d) { return entryHasData(state.db.days[d]); }).sort().reverse();
+    empty.hidden = dates.length > 0;
+    list.innerHTML = dates.map(function (d) {
+      const e = state.db.days[d];
+      const phase = e.phase && DAYS[e.phase] ? e.phase : null;
+      const plan = phase && e.day ? dayPlanFor(phase, e.day) : null;
+      let info = "";
+      if (plan) {
+        const total = plan.exercises.length;
+        const done = plan.exercises.filter(function (x) { return e.checks[x.id]; }).length;
+        info = plan.label.split(" · ")[0] + " · " + done + "/" + total + " 完成";
+      } else {
+        const done = Object.keys(e.checks).filter(function (k) { return e.checks[k]; }).length;
+        info = done + " 項完成";
+      }
+      return '<li' + (d === state.date ? ' class="current"' : "") + '><button type="button" data-date="' + escapeAttr(d) + '">' +
+        '<span class="h-date">' + escapeHtml(longDate(d)) + (d === state.today ? " · 今天" : "") + " · " + "</span>" +
+        '<span class="h-info">' + escapeHtml(info) + "</span></button></li>";
+    }).join("");
+  }
+
+  function renderLegacy() {
+    const card = document.getElementById("legacy-card");
+    const body = document.getElementById("legacy-body");
+    const legacy = state.db.legacy;
+    if (!legacy || !oldHasData(legacy)) {
+      card.hidden = true;
+      body.innerHTML = "";
+      return;
+    }
+    card.hidden = false;
+    const groups = {};
+    const keys = {};
+    ["checks", "sets", "weights"].forEach(function (f) {
+      Object.keys(legacy[f]).forEach(function (k) { keys[k] = true; });
+    });
+    Object.keys(keys).forEach(function (k) {
+      const p = parseOldKey(k);
+      if (!p) return;
+      const checked = !!legacy.checks[k];
+      const sets = legacy.sets[k] || "";
+      const weight = legacy.weights[k] || "";
+      if (!checked && !nonEmpty(sets) && !nonEmpty(weight)) return;
+      const g = p.week + "|" + p.phase + "|" + p.day;
+      if (!groups[g]) groups[g] = { week: p.week, phase: p.phase, day: p.day, items: [] };
+      const bits = [];
+      if (checked) bits.push("已打勾");
+      if (nonEmpty(sets)) bits.push(sets.trim() + " 組");
+      if (nonEmpty(weight)) bits.push(weightText(weight.trim()));
+      groups[g].items.push(findExerciseName(p.id) + "：" + bits.join("，"));
+    });
+    const sorted = Object.keys(groups).map(function (g) { return groups[g]; }).sort(function (a, b) {
+      return Number(a.week) - Number(b.week) || a.phase.localeCompare(b.phase) || a.day.localeCompare(b.day);
+    });
+    body.innerHTML = sorted.map(function (g) {
+      const phaseName = PHASE_NAME[g.phase] ? " · " + PHASE_NAME[g.phase] : "";
+      return '<div class="legacy-week"><h3>第' + escapeHtml(g.week) + "週" + escapeHtml(phaseName) + " · " +
+        escapeHtml(dayLabelFor(g.phase, g.day)) + "</h3><ul>" +
+        g.items.map(function (t) { return "<li>" + escapeHtml(t) + "</li>"; }).join("") +
+        "</ul></div>";
+    }).join("");
   }
 
   function renderSeg(id, options, value) {
@@ -960,57 +1473,46 @@
     return escapeHtml(value).replace(/'/g, "&#39;");
   }
 
-  function mutateSaved(fn) {
-    fn(state.saved);
-    persistSaved(state.saved);
+  function toggle(id) {
+    const e = getEntry(true);
+    stampView(e);
+    if (e.checks[id]) delete e.checks[id];
+    else e.checks[id] = true;
+    persistDb();
     render();
   }
 
-  function toggle(id) {
-    const key = itemKey(state.week, state.phase, currentDayPlan().id, id);
-    mutateSaved(function (saved) {
-      saved.checks = Object.assign({}, saved.checks);
-      if (saved.checks[key]) delete saved.checks[key];
-      else saved.checks[key] = true;
-    });
+  function setField(field, id, value) {
+    const e = getEntry(true);
+    stampView(e);
+    e[field][id] = value;
+    persistDb();
+    refreshBackupCode();
+    renderHistory();
+    updateDayCaption();
   }
 
-  function setField(field, id, value) {
-    const key = itemKey(state.week, state.phase, currentDayPlan().id, id);
-    state.saved[field] = Object.assign({}, state.saved[field]);
-    state.saved[field][key] = value;
-    persistSaved(state.saved);
-    refreshBackupCode();
+  function updateDayCaption() {
+    const dayPlan = currentDayPlan();
+    const entry = getEntry(false);
+    const done = dayPlan.exercises.filter(function (item) { return entry.checks[item.id]; }).length;
+    document.getElementById("day-caption").textContent =
+      done + "/" + dayPlan.exercises.length + " 完成 · 第" + state.week + "週 · " + PHASE_NAME[state.phase];
   }
 
   function refreshBackupCode() {
     const codeEl = document.getElementById("backup-code");
     const copyBtn = document.getElementById("copy-backup");
     if (!codeEl) return;
-    if (hasBackupData(state.saved)) {
+    if (dbHasData(state.db)) {
       codeEl.hidden = false;
-      codeEl.textContent = encodeBackup(state.saved);
+      codeEl.textContent = encodeBackup(state.db);
       if (copyBtn) copyBtn.hidden = false;
     } else {
       codeEl.hidden = true;
       codeEl.textContent = "";
       if (copyBtn) copyBtn.hidden = true;
     }
-  }
-
-  function resetDay() {
-    const exercises = currentDayPlan().exercises;
-    mutateSaved(function (saved) {
-      const checks = Object.assign({}, saved.checks);
-      const sets = Object.assign({}, saved.sets);
-      exercises.forEach(function (item) {
-        const key = itemKey(state.week, state.phase, currentDayPlan().id, item.id);
-        delete checks[key];
-        delete sets[key];
-      });
-      saved.checks = checks;
-      saved.sets = sets;
-    });
   }
 
   function restoreBackup() {
@@ -1021,11 +1523,18 @@
       render();
       return;
     }
-    state.saved = next;
-    persistSaved(state.saved);
+    if (next.kind === "daily") {
+      state.db = next.db;
+      state.importMessage = "已還原，每天的打勾、組數和重量已寫入這支手機。";
+    } else {
+      // 舊版依週的備份碼：放進「舊紀錄（依週）」，不會蓋掉已經依日期記的內容
+      state.db.legacy = oldHasData(next.old) ? next.old : null;
+      state.importMessage = "已還原舊版（依週）備份碼，放在「舊紀錄（依週）」。依日期記的內容保持不變。";
+    }
+    persistDb();
     document.getElementById("import-text").value = "";
-    state.importMessage = "已還原，打勾、組數和重量已寫入這支手機。";
     state.importError = false;
+    applyViewForDate(state.date);
     render();
   }
 
@@ -1040,8 +1549,8 @@
   }
 
   function copyBackup() {
-    if (!hasBackupData(state.saved)) return;
-    const code = encodeBackup(state.saved);
+    if (!dbHasData(state.db)) return;
+    const code = encodeBackup(state.db);
     function ok() {
       showImportMessage("已複製備份碼。", false);
     }
@@ -1063,6 +1572,16 @@
     setField(field, id, input.value);
   }
 
+  // 從主畫面回到這一頁時，如果已經跨日，就切到新的今天
+  function checkDayRollover() {
+    const now = todayStr();
+    if (now === state.today) return;
+    const wasToday = state.date === state.today;
+    state.today = now;
+    if (wasToday) applyViewForDate(now);
+    render();
+  }
+
   function bindEvents() {
     document.getElementById("week-select").addEventListener("change", function (e) {
       applyWeek(e.target.value);
@@ -1077,11 +1596,28 @@
     document.getElementById("day-seg").addEventListener("click", function (e) {
       const btn = e.target.closest("button[data-value]");
       if (!btn) return;
-      state.day = btn.getAttribute("data-value");
-      persistUi();
+      applyDay(btn.getAttribute("data-value"));
       render();
     });
-    document.getElementById("reset-day").addEventListener("click", resetDay);
+    document.getElementById("prev-day").addEventListener("click", function () {
+      goToDate(addDays(state.date, -1));
+    });
+    document.getElementById("next-day").addEventListener("click", function () {
+      goToDate(addDays(state.date, 1));
+    });
+    document.getElementById("date-input").addEventListener("change", function (e) {
+      if (isDateStr(e.target.value)) goToDate(e.target.value);
+      else e.target.value = state.date;
+    });
+    document.getElementById("back-today").addEventListener("click", function () {
+      goToDate(todayStr());
+    });
+    document.getElementById("history-list").addEventListener("click", function (e) {
+      const btn = e.target.closest("button[data-date]");
+      if (!btn) return;
+      goToDate(btn.getAttribute("data-date"));
+      document.getElementById("date-input").scrollIntoView({ behavior: "smooth", block: "center" });
+    });
     document.getElementById("exercise-list").addEventListener("click", function (e) {
       const btn = e.target.closest("button[data-action='toggle']");
       if (!btn) return;
@@ -1091,18 +1627,25 @@
     document.getElementById("exercise-list").addEventListener("input", onFieldChange);
     document.getElementById("restore-btn").addEventListener("click", restoreBackup);
     document.getElementById("copy-backup").addEventListener("click", copyBackup);
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "visible") checkDayRollover();
+    });
+    window.addEventListener("pageshow", checkDayRollover);
   }
 
   function boot() {
     setStorageStatus(probeStorage());
+    const hadNew = !!readJson(STORAGE_KEY);
+    state.db = loadDb();
+    if (!hadNew) persistDb();
     const ui = loadUi();
     if (ui) {
-      state.week = ui.week;
-      state.phase = DAYS[ui.phase] ? ui.phase : phaseForWeek(Number(ui.week));
-      const days = DAYS[state.phase];
-      state.day = days.some(function (d) { return d.id === ui.day; }) ? ui.day : days[0].id;
+      state.lastWeek = ui.week;
+      state.lastPhase = DAYS[ui.phase] ? ui.phase : phaseForWeek(Number(ui.week));
+      state.lastDay = validDay(state.lastPhase, ui.day) ? ui.day : DAYS[state.lastPhase][0].id;
     }
-    state.saved = loadSaved();
+    state.today = todayStr();
+    applyViewForDate(state.today);
     bindEvents();
     render();
   }
